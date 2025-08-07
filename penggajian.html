@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penggajian - TokoMitra</title>
+    <!-- Load Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Load Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style/daftarbarang.css">
+    <style>
+        /* ========== VARIABEL WARNA ========== */
+        :root {
+            --nav-bg: rgba(15, 34, 81, 0.962);
+            --primary-text: #f1efec;
+            --accent: #ffcc00;
+            --card-bg: rgba(33, 34, 34, 0.286);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --dark-overlay: rgba(15, 15, 30, 0.5);
+        }
+
+        /* === TAMPILAN UTAMA === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-text);
+            background: linear-gradient(135deg, #0f1a2e, #1e3a5f);
+            min-height: 100vh;
+        }
+
+        /* === EFEK GLASSMORPHISM === */
+        .glass-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: var(--primary-text);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* === NAVBAR === */
+        .custom-navbar {
+            background-color: var(--nav-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === TABEL PENGGAJIAN === */
+        .salary-table {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        /* === STATUS PENGGAJIAN === */
+        .status-paid {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* === INPUT GROUP CUSTOM === */
+        .input-group-custom .input-group-text {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--primary-text);
+        }
+
+        /* === PRINT STYLES === */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            .print-area,
+            .print-area * {
+                visibility: visible;
+            }
+
+            .print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                color: black;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* === DETAIL MODAL STYLE === */
+        #detailModal .modal-body p {
+            margin-bottom: 0.5rem;
+        }
+
+        #detailModal .modal-body strong {
+            display: inline-block;
+            width: 120px;
+        }
+
+        /* === RECEIPT STYLE === */
+        .receipt {
+            display: none;
+        }
+
+        .receipt:target {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            color: black;
+            padding: 2rem;
+            z-index: 9999;
+            overflow-y: auto;
+        }
+
+        .receipt-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: black;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg custom-navbar navbar-dark px-4 py-3">
+        <div class="container-fluid">
+
+            <!-- Nama Toko -->
+            <a class="navbar-brand fw-bold me-5 text-white brand" href="#">
+                <i class="bi bi-shop-window me-1"></i> TokoMitra
+            </a>
+
+            <!-- Tombol toggle untuk tampilan mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Isi utama navbar -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <!-- Menu utama di tengah -->
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+
+                    <!-- Dashboard -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="dashboardowner.html">
+                            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                        </a>
+                    </li>
+
+                    <!-- Daftar Barang -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white " href="daftarbarangowner.html">
+                            <i class="bi bi-box me-1"></i> Daftar Barang
+                        </a>
+                    </li>
+
+                    <!-- Manajemen stok -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="stokowner.html">
+                            <i class="bi-sliders me-1"></i> Manajemen Stok
+                        </a>
+                    </li>
+
+                    <!-- Manajemen karyawan -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="karyawan.html">
+                            <i class="bi-people me-1"></i> Karyawan
+                        </a>
+                    </li>
+
+                    <!-- Penjualan -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white active" href="penggajian.html">
+                            <i class=" bi-cash-coin me-1"></i> Penggajian
+                        </a>
+                    </li>
+
+                    <!-- Laporan -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="laporanowner.html">
+                            <i class="bi bi-clipboard-data"></i> Laporan
+                        </a>
+                    </li>
+
+                    <!-- Riwayat -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="riwayatowner.html">
+                            <i class="bi bi-clock-history me-1"></i> Riwayat
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Notifikasi dan Profil -->
+                <div class="d-flex align-items-center gap-2 order-2 order-md-3 ms-md-auto">
+
+                    <!-- Notifikasi -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="bi bi-bell-fill"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                3
+                                <span class="visually-hidden">notifikasi baru</span>
+                            </span>
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end mt-2 shadow notif-dropdown-custom">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                                    <span class="notif-icon notif-order"><i class="bi bi-bag-check-fill"></i></span>
+                                    Ada pesanan baru
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                                    <span class="notif-icon notif-warning"><i
+                                            class="bi bi-exclamation-triangle-fill"></i></span>
+                                    Stok hampir habis
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                                    <span class="notif-icon notif-success"><i class="bi bi-cash-coin"></i></span>
+                                    Transaksi berhasil
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Dropdown Profil -->
+                    <div class="dropdown">
+                        <a class="btn btn-outline-light dropdown-toggle d-flex align-items-center" href="#"
+                            role="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i>
+                            <span class="d-none d-md-inline">Owner</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end mt-2 shadow profile-dropdown-custom"
+                            aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item" href="profileowner.html"><i class="bi bi-person me-1"></i>
+                                    Profil</a></li>
+
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item text-danger" href="index.html"><i
+                                        class="bi bi-box-arrow-right me-1"></i> Keluar</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <!-- Header dan Filter -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white"><i class="bi bi-cash-coin me-2"></i>Manajemen Penggajian</h2>
+
+            <div class="d-flex gap-2">
+                <!-- Filter Bulan -->
+                <div class="dropdown">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="monthFilter"
+                        data-bs-toggle="dropdown">
+                        <i class="bi bi-calendar-month me-1"></i> Juni 2025
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <h6 class="dropdown-header">Pilih Bulan</h6>
+                        </li>
+                        <li><a class="dropdown-item" href="#">Juni 2025</a></li>
+                        <li><a class="dropdown-item" href="#">Mei 2025</a></li>
+                        <li><a class="dropdown-item" href="#">April 2025</a></li>
+                    </ul>
+                </div>
+
+                <!-- Tombol Tambah -->
+                <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#tambahGajiModal">
+                    <i class="bi bi-plus-circle me-1"></i> Tambah
+                </button>
+            </div>
+        </div>
+
+        <!-- Ringkasan Penggajian -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white mb-1">Total Penggajian</h6>
+                            <h3 class="text-warning mb-0">Rp15.750.000</h3>
+                        </div>
+                        <i class="bi bi-cash-stack text-warning" style="font-size: 1.75rem;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white mb-1">Karyawan Digaji</h6>
+                            <h3 class="text-warning mb-0">5</h3>
+                        </div>
+                        <i class="bi bi-people-fill text-warning" style="font-size: 1.75rem;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white mb-1">Status Terakhir</h6>
+                            <div class="d-flex align-items-center">
+                                <span class="status-paid me-2">Lunas</span>
+                                <small>1 Agustus 2025</small>
+                            </div>
+                        </div>
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 1.75rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daftar Penggajian -->
+        <div class="glass-card p-3 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0"><i class="bi bi-list-check me-2"></i>Daftar Penggajian</h5>
+                <div class="d-flex gap-2">
+                    <!-- Tombol Cetak -->
+                    <a href="#printArea" class="btn btn-sm btn-outline-light no-print">
+                        <i class="bi bi-printer me-1"></i> Cetak
+                    </a>
+                    <!-- Tombol Export -->
+                    <a href="data:text/csv;charset=utf-8,ID,Nama,Jabatan,Gaji Pokok,Bonus,Potongan,Total,Status,Tanggal%0A%23PGJ-2024-001,Risky,Admin,4500000,500000,0,5000000,Lunas,1 Agustus 2025%0A%23PGJ-2025-002,Nia,Kasir,3800000,200000,0,4000000,Lunas,1 Agustus 2025%0A%23PGJ-2024-003,Agus Wijaya,Kasir,3800000,150000,50000,3900000,Lunas,5 Juni 2024%0A%23PGJ-2024-004,Dewi Lestari,Admin,4500000,250000,0,4750000,Lunas,5 Juni 2024%0A%23PGJ-2024-005,Rudi Hermawan,Pramuniaga,3500000,100000,0,3600000,Lunas,1 Agustus 2025"
+                        download="laporan_penggajian_juni_2025.csv" class="btn btn-sm btn-outline-light no-print">
+                        <i class="bi bi-download me-1"></i> Export
+                    </a>
+                </div>
+            </div>
+
+            <div class="salary-table">
+                <table class="table table-dark table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Karyawan</th>
+                            <th>Jabatan</th>
+                            <th>Gaji Pokok</th>
+                            <th>Bonus</th>
+                            <th>Potongan</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PGJ-2025-001</td>
+                            <td>Riski</td>
+                            <td>Admin</td>
+                            <td>Rp4.500.000</td>
+                            <td>Rp500.000</td>
+                            <td>Rp0</td>
+                            <td class="fw-bold">Rp5.000.000</td>
+                            <td><span class="status-paid">Lunas</span></td>
+                            <td>
+                                <a href="#detail-PGJ-2024-001" class="btn btn-sm btn-outline-warning me-1"
+                                    data-bs-toggle="modal">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                               
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PGJ-2025-002</td>
+                            <td>Nia</td>
+                            <td>Kasir</td>
+                            <td>Rp3.800.000</td>
+                            <td>Rp200.000</td>
+                            <td>Rp0</td>
+                            <td class="fw-bold">Rp4.000.000</td>
+                            <td><span class="status-paid">Lunas</span></td>
+                            <td>
+                                <a href="#detail-PGJ-2024-002" class="btn btn-sm btn-outline-warning me-1"
+                                    data-bs-toggle="modal">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                               
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PGJ-2025-003</td>
+                            <td>Ani</td>
+                            <td>Kasir</td>
+                            <td>Rp3.800.000</td>
+                            <td>Rp150.000</td>
+                            <td>Rp50.000</td>
+                            <td class="fw-bold">Rp3.900.000</td>
+                            <td><span class="status-paid">Lunas</span></td>
+                            <td>
+                                <a href="#detail-PGJ-2024-003" class="btn btn-sm btn-outline-warning me-1"
+                                    data-bs-toggle="modal">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PGJ-2025-004</td>
+                            <td>Aprill</td>
+                            <td>Admin</td>
+                            <td>Rp4.500.000</td>
+                            <td>Rp250.000</td>
+                            <td>Rp0</td>
+                            <td class="fw-bold">Rp4.750.000</td>
+                            <td><span class="status-paid">Lunas</span></td>
+                            <td>
+                                <a href="#detail-PGJ-2024-004" class="btn btn-sm btn-outline-warning me-1"
+                                    data-bs-toggle="modal">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PGJ-2025-005</td>
+                            <td>Dila</td>
+                            <td>Pramuniaga</td>
+                            <td>Rp3.500.000</td>
+                            <td>Rp100.000</td>
+                            <td>Rp0</td>
+                            <td class="fw-bold">Rp3.600.000</td>
+                            <td><span class="status-paid">Lunas</span></td>
+                            <td>
+                                <a href="#detail-PGJ-2024-005" class="btn btn-sm btn-outline-warning me-1"
+                                    data-bs-toggle="modal">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                               
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Penggajian -->
+    <div class="modal fade" id="tambahGajiModal" tabindex="-1" aria-labelledby="tambahGajiModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="tambahGajiModalLabel"><i class="bi bi-plus-circle me-2"></i>Tambah
+                        Penggajian</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="#tambahGajiModal" method="get">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Pilih Karyawan</label>
+                                <select class="form-select bg-dark text-white" name="karyawan">
+                                    <option selected>Pilih karyawan...</option>
+                                    <option>Risky - Admin</option>
+                                    <option>Nia - Kasir</option>
+                                    <option>Ani - Kasir</option>
+                                    <option>Aprill - Admin</option>
+                                    <option>Dila - Pramuniaga</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Periode Gaji</label>
+                                <input type="month" class="form-control bg-dark text-white" name="periode"
+                                    value="2024-06">
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Gaji Pokok</label>
+                                <div class="input-group input-group-custom">
+                                    <span class="input-group-text">Rp</span>
+                                    <input type="text" class="form-control bg-dark text-white" name="gaji_pokok"
+                                        value="4,500,000" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Bonus</label>
+                                <div class="input-group input-group-custom">
+                                    <span class="input-group-text">Rp</span>
+                                    <input type="text" class="form-control bg-dark text-white" name="bonus"
+                                        placeholder="0" value="500,000">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Potongan</label>
+                                <div class="input-group input-group-custom">
+                                    <span class="input-group-text">Rp</span>
+                                    <input type="text" class="form-control bg-dark text-white" name="potongan"
+                                        placeholder="0" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Total Gaji</label>
+                            <div class="input-group input-group-custom">
+                                <span class="input-group-text">Rp</span>
+                                <input type="text" class="form-control bg-dark text-white fw-bold" name="total_gaji"
+                                    value="5,000,000" readonly>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Catatan</label>
+                            <textarea class="form-control bg-dark text-white" name="catatan" rows="3"
+                                placeholder="Tambahkan catatan jika perlu...">Gaji bulan Juli + bonus kinerja</textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-warning" formaction="#tambahGajiModal" formmethod="get">Simpan
+                        Penggajian</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Penggajian 1 -->
+    <div class="modal fade" id="detail-PGJ-2024-001" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title">Detail Penggajian #PGJ-2025-001</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Nama Karyawan:</strong> Risky</p>
+                    <p><strong>Jabatan:</strong> Admin</p>
+                    <p><strong>Periode:</strong> Juli 2025</p>
+                    <p><strong>Gaji Pokok:</strong> Rp4.500.000</p>
+                    <p><strong>Bonus:</strong> Rp500.000</p>
+                    <p><strong>Potongan:</strong> Rp0</p>
+                    <p><strong>Total Gaji:</strong> Rp5.000.000</p>
+                    <p><strong>Status:</strong> <span class="status-paid">Lunas</span></p>
+                    <p><strong>Tanggal Pembayaran:</strong> 1 Agustus 2025</p>
+                    <p><strong>Catatan:</strong> Gaji bulan Juli + bonus kinerja</p>
+                </div>
+                <div class="modal-footer border-secondary">
+                     <a href="#receipt-PGJ-2024-001" class="btn btn-sm btn-outline-light">
+                                    <i class="bi bi-printer"></i>
+                                </a>
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Modal Detail Penggajian 2 -->
+    <div class="modal fade" id="detail-PGJ-2024-002" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title">Detail Penggajian #PGJ-2024-001</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Nama Karyawan:</strong> Nia</p>
+                    <p><strong>Jabatan:</strong> Kasir</p>
+                    <p><strong>Periode:</strong> Juli 2025</p>
+                    <p><strong>Gaji Pokok:</strong> Rp4.500.000</p>
+                    <p><strong>Bonus:</strong> Rp500.000</p>
+                    <p><strong>Potongan:</strong> Rp0</p>
+                    <p><strong>Total Gaji:</strong> Rp5.000.000</p>
+                    <p><strong>Status:</strong> <span class="status-paid">Lunas</span></p>
+                    <p><strong>Tanggal Pembayaran:</strong> 1 Agustus 2025</p>
+                    <p><strong>Catatan:</strong> Gaji bulan Juli + bonus kinerja</p>
+                </div>
+                <div class="modal-footer border-secondary">
+                     <a href="#receipt-PGJ-2024-002" class="btn btn-sm btn-outline-light">
+                                    <i class="bi bi-printer"></i>
+                                </a>
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Modal Detail Penggajian 3 -->
+    <div class="modal fade" id="detail-PGJ-2024-003" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title">Detail Penggajian #PGJ-2024-001</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Nama Karyawan:</strong>Ani</p>
+                    <p><strong>Jabatan:</strong> Kasir</p>
+                    <p><strong>Periode:</strong> Juli 2025</p>
+                    <p><strong>Gaji Pokok:</strong> Rp4.500.000</p>
+                    <p><strong>Bonus:</strong> Rp500.000</p>
+                    <p><strong>Potongan:</strong> Rp0</p>
+                    <p><strong>Total Gaji:</strong> Rp5.000.000</p>
+                    <p><strong>Status:</strong> <span class="status-paid">Lunas</span></p>
+                    <p><strong>Tanggal Pembayaran:</strong> 1 Agustus 2025</p>
+                    <p><strong>Catatan:</strong> Gaji bulan Juli + bonus kinerja</p>
+                </div>
+                <div class="modal-footer border-secondary">
+                     <a href="#receipt-PGJ-2024-003" class="btn btn-sm btn-outline-light">
+                                    <i class="bi bi-printer"></i>
+                                </a>
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Slip Gaji (hidden until targeted 1) -->
+    <div id="receipt-PGJ-2024-001" class="receipt">
+        <a href="#" class="receipt-close no-print">&times;</a>
+        <div class="container mt-4 print-area">
+            <div class="text-center mb-4">
+                <h2>TokoMitra</h2>
+                <p>Jl. Contoh No. 123, Fakfak</p>
+                <p>Telp: (021) 12345678</p>
+            </div>
+
+            <div class="receipt-header">
+                <h4 class="text-center">SLIP GAJI KARYAWAN</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>ID:</strong> #PGJ-2025-001</p>
+                        <p><strong>Nama:</strong>Risky</p>
+                        <p><strong>Jabatan:</strong> Admin</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p><strong>Periode:</strong> Juli 2025</p>
+                        <p><strong>Status:</strong> Lunas</p>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Keterangan</th>
+                        <th class="text-end">Jumlah (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gaji Pokok</td>
+                        <td class="text-end">4,500,000</td>
+                    </tr>
+                    <tr>
+                        <td>Bonus</td>
+                        <td class="text-end">500,000</td>
+                    </tr>
+                    <tr>
+                        <td>Potongan</td>
+                        <td class="text-end">0</td>
+                    </tr>
+                    <tr class="table-active">
+                        <td><strong>Total Gaji</strong></td>
+                        <td class="text-end"><strong>5,000,000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="receipt-footer">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>Diterima oleh,</p>
+                        <br><br><br><br>
+                        <p>(Risky)</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p>Fakfak, 1 Agustus 2025</p>
+                        <p>Disetujui oleh,</p>
+                        <br><br>
+                        <p>(Owner TokoMitra)</p>
+                    </div>
+                </div>
+            </div>
+
+           
+        </div>
+    </div>
+
+     <!-- Slip Gaji (hidden until targeted 2) -->
+    <div id="receipt-PGJ-2024-002" class="receipt">
+        <a href="#" class="receipt-close no-print">&times;</a>
+        <div class="container mt-4 print-area">
+            <div class="text-center mb-4">
+                <h2>TokoMitra</h2>
+                <p>Jl. Contoh No. 123, Fakfak</p>
+                <p>Telp: (021) 12345678</p>
+            </div>
+
+            <div class="receipt-header">
+                <h4 class="text-center">SLIP GAJI KARYAWAN</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>ID:</strong> #PGJ-2025-002</p>
+                        <p><strong>Nama:</strong>Nia</p>
+                        <p><strong>Jabatan:</strong>Kasir</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p><strong>Periode:</strong> Juli 2025</p>
+                        <p><strong>Status:</strong> Lunas</p>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Keterangan</th>
+                        <th class="text-end">Jumlah (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gaji Pokok</td>
+                        <td class="text-end">4,500,000</td>
+                    </tr>
+                    <tr>
+                        <td>Bonus</td>
+                        <td class="text-end">500,000</td>
+                    </tr>
+                    <tr>
+                        <td>Potongan</td>
+                        <td class="text-end">0</td>
+                    </tr>
+                    <tr class="table-active">
+                        <td><strong>Total Gaji</strong></td>
+                        <td class="text-end"><strong>5,000,000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="receipt-footer">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>Diterima oleh,</p>
+                        <br><br><br><br>
+                        <p>(Nia)</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p>Fakfak, 1 Agustus 2025</p>
+                        <p>Disetujui oleh,</p>
+                        <br><br>
+                        <p>(Owner TokoMitra)</p>
+                    </div>
+                </div>
+            </div>
+
+           
+        </div>
+    </div>
+
+    <!-- Slip Gaji (hidden until targeted 3) -->
+    <div id="receipt-PGJ-2024-003" class="receipt">
+        <a href="#" class="receipt-close no-print">&times;</a>
+        <div class="container mt-4 print-area">
+            <div class="text-center mb-4">
+                <h2>TokoMitra</h2>
+                <p>Jl. Contoh No. 123, Fakfak</p>
+                <p>Telp: (021) 12345678</p>
+            </div>
+
+            <div class="receipt-header">
+                <h4 class="text-center">SLIP GAJI KARYAWAN</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>ID:</strong> #PGJ-2025-002</p>
+                        <p><strong>Nama:</strong>Ani</p>
+                        <p><strong>Jabatan:</strong>Kasir</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p><strong>Periode:</strong> Juli 2025</p>
+                        <p><strong>Status:</strong> Lunas</p>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Keterangan</th>
+                        <th class="text-end">Jumlah (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gaji Pokok</td>
+                        <td class="text-end">4,500,000</td>
+                    </tr>
+                    <tr>
+                        <td>Bonus</td>
+                        <td class="text-end">500,000</td>
+                    </tr>
+                    <tr>
+                        <td>Potongan</td>
+                        <td class="text-end">0</td>
+                    </tr>
+                    <tr class="table-active">
+                        <td><strong>Total Gaji</strong></td>
+                        <td class="text-end"><strong>5,000,000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="receipt-footer">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>Diterima oleh,</p>
+                        <br><br><br><br>
+                        <p>(Ani)</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p>Fakfak, 1 Agustus 2025</p>
+                        <p>Disetujui oleh,</p>
+                        <br><br>
+                        <p>(Owner TokoMitra)</p>
+                    </div>
+                </div>
+            </div>
+
+           
+        </div>
+    </div>
+
+        <!-- Area Cetak (hidden until targeted) -->
+    <div id="printArea" class="receipt">
+        <a href="#" class="receipt-close no-print">&times;</a>
+        <div class="container mt-4 print-area">
+            <div class="text-center mb-4">
+                <h2>TokoMitra</h2>
+                <h4>Laporan Penggajian Bulan Juni 2025</h4>
+                <p>Dicetak pada: 10 Juni 2025</p>
+            </div>
+            
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Jabatan</th>
+                        <th>Gaji Pokok</th>
+                        <th>Bonus</th>
+                        <th>Potongan</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#PGJ-2024-001</td>
+                        <td>Budi Santoso</td>
+                        <td>Admin</td>
+                        <td>Rp4.500.000</td>
+                        <td>Rp500.000</td>
+                        <td>Rp0</td>
+                        <td>Rp5.000.000</td>
+                        <td>Lunas</td>
+                    </tr>
+                    <tr>
+                        <td>#PGJ-2024-002</td>
+                        <td>Siti Aminah</td>
+                        <td>Kasir</td>
+                        <td>Rp3.800.000</td>
+                        <td>Rp200.000</td>
+                        <td>Rp0</td>
+                        <td>Rp4.000.000</td>
+                        <td>Lunas</td>
+                    </tr>
+                    <tr>
+                        <td>#PGJ-2024-003</td>
+                        <td>Agus Wijaya</td>
+                        <td>Kasir</td>
+                        <td>Rp3.800.000</td>
+                        <td>Rp150.000</td>
+                        <td>Rp50.000</td>
+                        <td>Rp3.900.000</td>
+                        <td>Lunas</td>
+                    </tr>
+                    <tr>
+                        <td>#PGJ-2024-004</td>
+                        <td>Dewi Lestari</td>
+                        <td>Admin</td>
+                        <td>Rp4.500.000</td>
+                        <td>Rp250.000</td>
+                        <td>Rp0</td>
+                        <td>Rp4.750.000</td>
+                        <td>Lunas</td>
+                    </tr>
+                    <tr>
+                        <td>#PGJ-2024-005</td>
+                        <td>Rudi Hermawan</td>
+                        <td>Pramuniaga</td>
+                        <td>Rp3.500.000</td>
+                        <td>Rp100.000</td>
+                        <td>Rp0</td>
+                        <td>Rp3.600.000</td>
+                        <td>Proses</td>
+                    </tr>
+                </tbody>
+                <tfoot class="table-active">
+                    <tr>
+                        <td colspan="3"><strong>Total</strong></td>
+                        <td>Rp19,100,000</td>
+                        <td>Rp1,200,000</td>
+                        <td>Rp50,000</td>
+                        <td colspan="2"><strong>Rp20,250,000</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+            
+           
+        </div>
+    </div><br><br><br><br><br>
+
+    
+ 
+    <!-- Footer -->
+    <footer class="text-center py-3 text-white small">
+        © 2025 TokoMitra. All rights reserved.
+        <a href="#" class="text-decoration-none text-warning ms-2">Kebijakan Privasi</a> |
+        <a href="#" class="text-decoration-none text-success">Syarat & Ketentuan</a>
+    </footer>
+
+    <!-- Load Bootstrap JS (untuk modal dan dropdown) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

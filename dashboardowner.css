@@ -1,0 +1,106 @@
+/* ANIMASI UNTUK DASHBOARD - CSS ONLY */
+/* ================================ */
+
+/* 1. Animasi untuk statistik cepat (card kecil di atas) */
+.stat-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.3s; }
+.stat-card:nth-child(3) { animation-delay: 0.5s; }
+.stat-card:nth-child(4) { animation-delay: 0.7s; }
+
+/* 2. Animasi untuk grafik penjualan */
+.chart-container {
+    opacity: 0;
+    transform: scale(0.95);
+    animation: fadeInScale 0.6s ease-out 0.8s forwards;
+}
+
+/* 3. Animasi untuk aktivitas terkini */
+.activity-list > div {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: fadeInRight 0.4s ease-out forwards;
+}
+
+.activity-list > div:nth-child(1) { animation-delay: 1.0s; }
+.activity-list > div:nth-child(2) { animation-delay: 1.15s; }
+.activity-list > div:nth-child(3) { animation-delay: 1.3s; }
+.activity-list > div:nth-child(4) { animation-delay: 1.45s; }
+
+/* 4. Animasi untuk tabel produk terlaris dan transaksi terakhir */
+.col-lg-6.mb-4 .glass-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.col-lg-6.mb-4:nth-child(1) .glass-card { animation-delay: 1.2s; }
+.col-lg-6.mb-4:nth-child(2) .glass-card { animation-delay: 1.4s; }
+
+/* 5. Animasi untuk footer */
+footer {
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 1.8s forwards;
+}
+
+/* KEYFRAMES UNTUK ANIMASI */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* OPTIMASI PERFORMANCE */
+.stat-card,
+.chart-container,
+.activity-list > div,
+.col-lg-6.mb-4 .glass-card,
+footer {
+    will-change: transform, opacity;
+}
+
+/* ================================ */
+/* PENJELASAN:
+   1. Stat Cards: Muncul berurutan dengan efek fade in dan slide up
+   2. Chart: Muncul dengan efek zoom in dan fade
+   3. Activity Items: Muncul berurutan dengan efek slide dari kiri
+   4. Bottom Cards: Muncul berurutan dengan efek slide up
+   5. Footer: Muncul terakhir dengan fade in
+*/

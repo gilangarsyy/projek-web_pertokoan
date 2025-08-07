@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoMitra - Solusi Bisnis Retail Modern</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* ========== VARIABEL WARNA DARI DASHBOARD ========== */
+        :root {
+            --nav-bg: rgba(15, 34, 81, 0.962);
+            /* Warna navbar */
+            --primary-text: #f1efec;
+            /* Warna teks utama */
+            --accent: #ffcc00;
+            /* Warna aksen emas */
+            --card-bg: rgba(33, 34, 34, 0.286);
+            /* Warna card */
+            --card-border: rgba(255, 255, 255, 0.12);
+            /* Border card */
+            --dark-overlay: rgba(15, 15, 30, 0.5);
+            /* Overlay gelap */
+            --gradient-start: #d3eff8;
+            /* Start gradient brand */
+            --gradient-end: #f4aa0a;
+            /* End gradient brand */
+            --stat-bg: rgba(20, 40, 80, 0.5);
+            /* Background stat box */
+        }
+
+        /* === BACKGROUND FULL PAGE === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-text);
+            background: linear-gradient(135deg, #0f1a2e, #1e3a5f);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* === LAYER OVERLAY & BLUR === */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            background-size: cover;
+            filter: blur(8px);
+            z-index: -2;
+        }
+
+        /* === LAPISAN GELAP TRANSPARAN AGAR TEKS TERLIHAT === */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-overlay);
+            z-index: -1;
+        }
+
+        /* === KONTEN UTAMA DENGAN EFEK TRANSPARAN === */
+        .content-container {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        /* ====== Glassmorphism Style ====== */
+        .glass-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: var(--primary-text);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* ====== Brand Gradient Text ====== */
+        .brand-name {
+            background-image: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        /* ====== Icon Box ====== */
+        .icon-box i {
+            font-size: 2.5rem;
+            color: var(--primary-text);
+            opacity: 0.9;
+        }
+
+        /* ===== Stat Box Glass Style ===== */
+        .stat-box {
+            background-color: var(--stat-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            transition: box-shadow 0.3s ease;
+            color: var(--primary-text);
+        }
+
+        /* Navbar */
+        .custom-navbar {
+            background-color: var(--nav-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 10px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--primary-text) !important;
+            transition: color 0.3s ease;
+            font-weight: bold;
+        }
+
+        /* Warna & efek untuk menu aktif */
+        .navbar-nav .nav-link.active {
+            color: var(--accent) !important;
+            font-weight: bold;
+            position: relative;
+        }
+
+        /* Ikon dalam menu aktif ikut berubah */
+        .navbar-nav .nav-link.active i {
+            color: var(--accent) !important;
+        }
+
+        /* Underline elegan */
+        .navbar-nav .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Hover efek untuk semua nav-link */
+        .navbar-nav .nav-link:hover {
+            color: var(--accent) !important;
+            transition: color 0.3s ease;
+        }
+
+        /* Hover ikon ikut berubah */
+        .navbar-nav .nav-link:hover i {
+            color: var(--accent) !important;
+            transition: color 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--nav-bg) 0%, #1e3a5f 100%);
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 20%, rgba(255, 204, 0, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Feature Icons */
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(210, 239, 248, 0.3);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--stat-bg);
+            backdrop-filter: blur(10px);
+            padding: 4rem 0;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Testimonials */
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            padding: 4rem 0;
+            color: var(--nav-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 0 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 4rem 0;
+                text-align: center;
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                margin: 0 auto 1rem;
+            }
+
+            .stat-item {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-shop me-2"></i>
+                <span class="brand-name">TokoMitra</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">
+                            <i class="bi bi-house-door me-1"></i> Beranda
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">
+                            <i class="bi bi-star me-1"></i> Fitur
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats">
+                            <i class="bi bi-graph-up me-1"></i> Statistik
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">
+                            <i class="bi bi-chat-square-quote me-1"></i> Testimoni
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-outline-warning" href="index.html">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content fade-in">
+                    <h1 class="display-4 fw-bold mb-4">Kelola Toko dengan <span class="brand-name">TokoMitra</span></h1>
+                    <p class="lead mb-4">Sistem manajemen toko terintegrasi dengan analisis penjualan real-time,
+                        manajemen stok otomatis, dan laporan keuangan lengkap.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="index.html" class="btn btn-warning btn-lg px-4 py-3">
+                            <i class="bi bi-rocket me-2"></i> Mulai 
+                        </a>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0 fade-in delay-1">
+                    <div class="glass-card p-3">
+                        <img src="img/dashboard.png" alt="Dashboard TokoMitra" class="img-fluid rounded-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="fw-bold">Fitur <span class="brand-name">Unggulan</span></h2>
+                <p class="text-muted">Solusi lengkap untuk manajemen toko modern</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4 fade-in delay-1">
+                    <div class="glass-card h-100 p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="card-body text-center">
+                            <h4 class="card-title fw-bold">Analisis Penjualan</h4>
+                            <p class="card-text">Pantau perkembangan bisnis Anda dengan laporan penjualan real-time dan
+                                analisis mendalam untuk pengambilan keputusan yang lebih baik.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 fade-in delay-2">
+                    <div class="glass-card h-100 p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <div class="card-body text-center">
+                            <h4 class="card-title fw-bold">Manajemen Stok</h4>
+                            <p class="card-text">Kelola inventori dengan mudah, dapatkan notifikasi stok rendah, dan
+                                lacak pergerakan barang secara real-time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 fade-in delay-3">
+                    <div class="glass-card h-100 p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="card-body text-center">
+                            <h4 class="card-title fw-bold">Manajemen Pelanggan</h4>
+                            <p class="card-text">Catat riwayat transaksi pelanggan dan berikan layanan lebih personal
+                                dengan data yang lengkap dan terorganisir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats-section py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="fw-bold">Statistik <span class="brand-name">Real-time</span></h2>
+                <p class="text-muted">Pantau perkembangan bisnis Anda setiap saat</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3 fade-in delay-1">
+                    <div class="glass-card stat-item h-100 py-4">
+                        <div class="card-body text-center">
+                            <div class="icon-wrapper gradient-in rounded-circle mx-auto mb-3">
+                                <i class="bi bi-box-arrow-in-down"></i>
+                            </div>
+                            <h3 class="text-warning">+120</h3>
+                            <p class="stat-subtext mb-0">Barang Masuk Hari Ini</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in delay-2">
+                    <div class="glass-card stat-item h-100 py-4">
+                        <div class="card-body text-center">
+                            <div class="icon-wrapper gradient-out rounded-circle mx-auto mb-3">
+                                <i class="bi bi-box-arrow-up"></i>
+                            </div>
+                            <h3 class="text-warning">40</h3>
+                            <p class="stat-subtext mb-0">Barang Keluar Hari Ini</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in delay-3">
+                    <div class="glass-card stat-item h-100 py-4">
+                        <div class="card-body text-center">
+                            <div class="icon-wrapper gradient-sales rounded-circle mx-auto mb-3">
+                                <i class="bi bi-currency-exchange"></i>
+                            </div>
+                            <h3 class="text-warning">Rp1.250.000</h3>
+                            <p class="stat-subtext mb-0">Penjualan Hari Ini</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 fade-in">
+                    <div class="glass-card stat-item h-100 py-4">
+                        <div class="card-body text-center">
+                            <div class="icon-wrapper gradient-stock rounded-circle mx-auto mb-3">
+                                <i class="bi bi-clipboard-data"></i>
+                            </div>
+                            <h3 class="text-warning">52</h3>
+                            <p class="stat-subtext mb-0">Stok Display Tersedia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="fw-bold">Apa Kata <span class="brand-name">Mitra Kami?</span></h2>
+                <p class="text-">Testimoni dari pengguna TokoMitra</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4 fade-in delay-1">
+                    <div class="glass-card h-100">
+                        <div class="card-body text-center p-4">
+                            <img src="img/godzila.jpeg" alt="Testimoni 1" class="testimonial-img mb-3">
+                            <h5>Godzila</h5>
+                            <p class="text-warning">Pemilik Toko Cumi-Cumi Ceria</p>
+                            <p class="card-text">"Dorang bilang aplikasi TokoMitra ini mantap, ternyata betul sekali!
+                                Beta coba pake baru 2 minggu, eh stok-stok barang sudah tertata rapi kayak mama-mama
+                                jualan di pasar sore. Harga juga gampang pantau, tra bikin sa kepala panas. Pokoknya ini
+                                aplikasi bikin sa rasa kayak bos-bos!"</p>
+                            <div class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 fade-in delay-2">
+                    <div class="glass-card h-100">
+                        <div class="card-body text-center p-4">
+                            <img src="img/udin.png" alt="Testimoni 2" class="testimonial-img mb-3">
+                            <h5>Udin</h5>
+                            <p class="text-warning">Pemilik Kios "Seng Ada Lawan"</p>
+                            <p class="card-text">"Ose jang anggap enteng e! beta kira ini aplikasi cuma gaya-gaya,
+                                 Stok barang rapi. sampe mama bilang, 'eh ko su pintar sekarang ka?'
+                                Beta yang biasanya cuma duduk main Mobile Legend, sekarang su bisa jadi kasir, hitung
+                                kembalian tanpa kalkulator! "</p>
+                            <div class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 fade-in delay-3">
+                    <div class="glass-card h-100">
+                        <div class="card-body text-center p-4">
+                            <img src="img/putri.jpeg" alt="Testimoni 3" class="testimonial-img mb-3">
+                            <h5>PURI</h5>
+                            <p class="text-warning">Pemilik Toko “Terserah Kamu Aja”</p>
+                            <p class="card-text">"Aku pikir ini aplikasi cuma gaya-gayaan doang... ternyata lumayan juga.
+                                Gampang dipake, gak bikin kepala cenat-cenut. Tapi kalo tampilannya bisa ganti tema pink
+                                pastel, mungkin bintang lima."</p>
+                            <br><br>
+                            <div class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                                <i class="bi bi-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="row align-items-center cta-content">
+                <div class="col-lg-8 fade-in">
+                    <h3 class="fw-bold mb-3">Siap Mengubah Cara Anda Mengelola Toko?</h3>
+                    <p class="mb-lg-0">Daftar sekarang dan dapatkan uji coba gratis 14 hari tanpa perlu kartu kredit.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end fade-in delay-1">
+                    <a href="#" class="btn btn-dark btn-lg px-4 py-3">
+                        <i class="bi bi-rocket me-2"></i> Mulai Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0 fade-in">
+                    <h5 class="mb-4">
+                        <i class="bi bi-shop me-2"></i>
+                        <span class="brand-name">TokoMitra</span>
+                    </h5>
+                    <p>Sistem manajemen toko terintegrasi untuk membantu bisnis retail Anda berkembang pesat dengan
+                        teknologi terkini.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-linkedin fs-5"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0 fade-in delay-1">
+                    <h5 class="mb-4">Menu</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-light text-decoration-none">Beranda</a></li>
+                        <li class="mb-2"><a href="#features" class="text-light text-decoration-none">Fitur</a></li>
+                        <li class="mb-2"><a href="#stats" class="text-light text-decoration-none">Statistik</a></li>
+                        <li class="mb-2"><a href="#testimonials" class="text-light text-decoration-none">Testimoni</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4 mb-4 mb-md-0 fade-in delay-2">
+                    <h5 class="mb-4">Dukungan</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Pusat Bantuan</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Dokumentasi</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Video Tutorial</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Forum Komunitas</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4 fade-in delay-3">
+                    <h5 class="mb-4">Kontak</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i> Jl. Raya Toko No. 123,
+                            Jakarta</li>
+                        <li class="mb-2"><i class="bi bi-telephone-fill me-2 text-warning"></i> (021) 1234-5678</li>
+                        <li class="mb-2"><i class="bi bi-envelope-fill me-2 text-warning"></i> info@tokomitra.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 TokoMitra. Semua hak dilindungi.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-light me-3 text-decoration-none">Kebijakan Privasi</a>
+                    <a href="#" class="text-light me-3 text-decoration-none">Syarat & Ketentuan</a>
+                    <a href="#" class="text-light text-decoration-none">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animasi scroll
+        document.addEventListener('DOMContentLoaded', function () {
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const fadeInOnScroll = function () {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+
+                    if (elementTop < windowHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+
+            // Jalankan sekali saat load
+            fadeInOnScroll();
+
+            // Jalankan saat scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+
+            // Smooth scroll untuk anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

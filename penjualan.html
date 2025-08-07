@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penjualan & Pembayaran | TokoMitra</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- SweetAlert2 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <link rel="stylesheet" href="style/penjualan.css" />
+  <link rel="stylesheet" href="style/daftarbarang.css" />
+
+  <style>
+        body {
+      margin: 0;
+      padding: 0;
+      background: url('img/toko.jpg') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: inherit;
+      background-size: cover;
+      filter: blur(8px);
+      z-index: -2;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(15, 15, 30, 0.5);
+      z-index: -1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- ======== NAVBAR MENU ADMIN ======== -->
+     <!-- ======== NAVBAR MENU ADMIN ======== -->
+    <nav class="navbar navbar-expand-lg custom-navbar navbar-dark px-4 py-3">
+      <div class="container-fluid">
+
+        <!-- Nama Toko -->
+        <a class="navbar-brand fw-bold me-5 text-white brand" href="#">
+          <i class="bi bi-shop-window me-1"></i> TokoMitra
+        </a>
+
+        <!-- Tombol toggle untuk tampilan mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Isi utama navbar -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+          <!-- Menu utama di tengah -->
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+
+            <!-- Dashboard -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="dashboard.html">
+                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+              </a>
+            </li>
+
+            <!-- Daftar Barang -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="daftarbarang.html">
+                <i class="bi bi-box me-1"></i> Daftar Barang
+              </a>
+            </li>
+
+            <!-- Manajemen stok -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="stok.html">
+                <i class="bi-sliders me-1"></i> Manajemen Stok
+              </a>
+            </li>
+
+            <!-- Penjualan -->
+            <li class="nav-item">
+              <a class="nav-link text-white active" href="penjualan.html">
+                <i class="bi bi-cart-check me-1"></i> Penjualan
+              </a>
+            </li>
+
+            <!-- Laporan -->
+            <li class="nav-item">
+              <a class="nav-link text-white " href="laporan.html">
+                <i class="bi bi-clipboard-data"></i> Laporan
+              </a>
+            </li>
+
+            <!-- Riwayat -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="riwayat.html">
+                <i class="bi bi-clock-history me-1"></i> Riwayat
+              </a>
+            </li>
+          </ul>
+
+          <!-- Notifikasi dan Profil -->
+          <div class="d-flex align-items-center gap-2 order-2 order-md-3 ms-md-auto">
+
+            <!-- Notifikasi -->
+            <div class="dropdown">
+              <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="bi bi-bell-fill"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  3
+                  <span class="visually-hidden">notifikasi baru</span>
+                </span>
+              </button>
+
+              <ul class="dropdown-menu dropdown-menu-end mt-2 shadow notif-dropdown-custom">
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-order"><i class="bi bi-bag-check-fill"></i></span>
+                    Ada pesanan baru
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-warning"><i class="bi bi-exclamation-triangle-fill"></i></span>
+                    Stok hampir habis
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-success"><i class="bi bi-cash-coin"></i></span>
+                    Transaksi berhasil
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Dropdown Profil -->
+            <div class="dropdown">
+              <a class="btn btn-outline-light dropdown-toggle d-flex align-items-center" href="#" role="button"
+                id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle me-1"></i>
+                <span class="d-none d-md-inline">Admin1</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end mt-2 shadow profile-dropdown-custom"
+                aria-labelledby="profileDropdown">
+                <li><a class="dropdown-item" href="profil.html"><i class="bi bi-person me-1"></i> Profil</a></li>
+               
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-right me-1"></i> Keluar</a>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ======== KONTEN UTAMA ======== -->
+    <div class="content-container no-print">
+      <div class="container py-4">
+
+        <!-- Sales View -->
+        <div id="sales-view" class="view-transition">
+          <h5 class="fw-bold text-warning"><i class="bi bi-cart4"></i> Penjualan</h5>
+          <div class="text-white mb-3" id="currentTime"></div>
+
+          <div class="row">
+            <!-- Produk -->
+            <div class="col-lg-8 mb-3">
+              <div class="glass-section mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6><i class="bi bi-box"></i> Produk Tersedia</h6>
+                  <input type="text" class="form-control form-control-sm input-glass w-auto"
+                    placeholder="Cari produk..." id="search-input">
+                </div>
+                <div id="productList" class="row g-3">
+                  <!-- Produk 1 -->
+                  <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card-product text-center">
+                      <img src="img/saos.png" class="img-fluid rounded mb-2" style="height: 100px; object-fit: cover;"
+                        alt="Saos ABC">
+                      <h6 class="mt-2 text-white">Saos ABC</h6>
+                      <p class="small text-white">Rp 20.000</p>
+                      <button class="btn btn-outline-light btn-sm w-100"
+                        onclick="addToCart('Saos ABC', 20000, 'img/saos.png')">+
+                        Tambah</button>
+                    </div>
+                  </div>
+                  <!-- Produk 2 -->
+                  <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card-product text-center">
+                      <img src="img/indomilk.png" class="img-fluid rounded mb-2"
+                        style="height: 100px; object-fit: cover;" alt="IndoMilk Kental Manis">
+                      <h6 class="mt-2 text-white">IndoMilk</h6>
+                      <p class="small text-white">Rp 20.000</p>
+                      <button class="btn btn-outline-light btn-sm w-100"
+                        onclick="addToCart('IndoMilk', 20000, 'img/indomilk.png')">+
+                        Tambah</button>
+                    </div>
+                  </div>
+                  <!-- Produk 3 -->
+                  <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card-product text-center">
+                      <img src="img/bimoli.png" class="img-fluid rounded mb-2" style="height: 100px; object-fit: cover;"
+                        alt="Bimoli">
+                      <h6 class="mt-2 text-white">Bimoli</h6>
+                      <p class="small text-white">Rp 30.000</p>
+                      <button class="btn btn-outline-light btn-sm w-100"
+                        onclick="addToCart('Bimoli', 30000, 'img/bimoli.png')">+
+                        Tambah</button>
+                    </div>
+                  </div>
+                  <!-- Produk 4 -->
+                  <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card-product text-center">
+                      <img src="img/doritos.png" class="img-fluid rounded mb-2"
+                        style="height: 100px; object-fit: cover;" alt="Doritos">
+                      <h6 class="mt-2 text-white">Doritos</h6>
+                      <p class="small text-white">Rp 20.000</p>
+                      <button class="btn btn-outline-light btn-sm w-100"
+                        onclick="addToCart('Doritos', 20000, 'img/doritos.png')">+
+                        Tambah</button>
+                    </div>
+                  </div>
+                   <!-- Produk 5 -->
+                  <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card-product text-center">
+                      <img src="img/aqua.png" class="img-fluid rounded mb-2"
+                        style="height: 100px; object-fit: cover;" alt="Aqua">
+                      <h6 class="mt-2 text-white">Aqua Botol 600ml</h6>
+                      <p class="small text-white">Rp 5.000</p>
+                      <button class="btn btn-outline-light btn-sm w-100"
+                        onclick="addToCart('Aqua Botol 600ml', 5000, 'img/aqua.png')">+
+                        Tambah</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Keranjang -->
+            <div class="col-lg-4 mb-3">
+              <div class="glass-section">
+                <h6 class="mb-3"><i class="bi bi-cart-check"></i> Keranjang Belanja</h6>
+                <ul class="list-group mb-3" id="cart-items">
+                  <!-- Isi keranjang dari JS -->
+                </ul>
+
+                <div class="mb-2">
+                  <strong>Subtotal:</strong> <span id="subtotal">Rp 0</span><br>
+                  <strong>Pajak (10%):</strong> <span id="pajak">Rp 0</span><br>
+                  <strong>Total:</strong> <span id="total">Rp 0</span>
+                </div>
+
+                <!-- Tombol ke pembayaran -->
+                <button type="button" class="btn btn-success w-100" id="btnCheckout">
+                  <i class="bi bi-credit-card"></i> Lanjut ke Pembayaran
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment View -->
+        <div id="payment-view" class="view-transition" style="display: none;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold" style="color: #f4a261;"><i class="bi bi-credit-card"></i> Pembayaran</h5>
+            <button class="btn btn-outline-light btn-sm" onclick="backToSales()">
+              <i class="bi bi-arrow-left"></i> Kembali
+            </button>
+          </div>
+
+          <div class="text-white mb-3" id="payment-time"></div>
+
+          <div class="row">
+            <!-- Daftar Produk yang Dibeli -->
+            <div class="col-lg-8 mb-3">
+              <div class="glass-section mb-3">
+                <h6 class="mb-3"><i class="bi bi-receipt"></i> Rincian Pesanan</h6>
+                <div id="order-items">
+                  <!-- Diisi oleh JavaScript -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Pembayaran -->
+            <div class="col-lg-4 mb-3">
+              <div class="glass-section">
+                <h6 class="mb-3"><i class="bi bi-cash-stack"></i> Pembayaran</h6>
+
+                <div class="mb-3">
+                  <strong>Subtotal:</strong> <span id="payment-subtotal">Rp 0</span><br>
+                  <strong>Pajak (10%):</strong> <span id="payment-tax">Rp 0</span><br>
+                  <strong class="fs-5">Total:</strong> <span id="payment-total" class="fs-5">Rp 0</span>
+                </div>
+
+                <div class="mb-3">
+                  <label for="payment-method" class="form-label">Metode Pembayaran</label>
+                  <select class="form-select input-glass" id="payment-method">
+                    <option value="cash">Tunai</option>
+                    <option value="transfer">Transfer Bank</option>
+                    <option value="qris">QRIS</option>
+                  </select>
+                </div>
+
+                <!-- Tunai Section -->
+                <div class="mb-3" id="cash-payment">
+                  <div class="mb-2">
+                    <label for="cash-received" class="form-label">Uang Diterima</label>
+                    <div class="input-group">
+                      <span class="input-group-text">Rp</span>
+                      <input type="number" class="form-control input-glass" id="cash-received"
+                        placeholder="Masukkan jumlah uang" min="0" step="500">
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-between mt-2">
+                    <strong>Kembalian:</strong>
+                    <span id="change-amount" class="fw-bold">Rp 0</span>
+                  </div>
+                </div>
+
+                <!-- Transfer Bank Section -->
+                <div class="mb-3" id="transfer-payment" style="display: none;">
+                  <div class="mb-2">
+                    <label for="bank-name" class="form-label">Nama Bank</label>
+                    <input type="text" class="form-control input-glass" id="bank-name"
+                      placeholder="Contoh: BCA, BRI, Mandiri">
+                  </div>
+                  <div class="mb-2">
+                    <label for="account-number" class="form-label">Nomor Rekening</label>
+                    <input type="text" class="form-control input-glass" id="account-number"
+                      placeholder="Masukkan nomor rekening">
+                  </div>
+                </div>
+
+                <!-- QRIS Section -->
+                <div class="mb-3 text-center" id="qris-payment" style="display: none;">
+                  <img src="img/qris-placeholder.png" alt="QR Code Pembayaran" class="img-fluid mb-2"
+                    style="max-height: 150px;">
+                  <p class="small text-muted">Scan QR code di atas untuk pembayaran</p>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="button" class="btn btn-success" id="btn-process-payment">
+                    <i class="bi bi-check-circle"></i> Proses Pembayaran
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <!-- footer -->
+    <footer class="footer text-white py-0 w-100 mt-auto">
+      <div class="container text-center">
+        <p class="mb-0">&copy; 2025 TokoMitra. teman Bisnis Tokomu.</p>
+        <p>Buka dari Pagi, Tutup Kalo Ngantuk</p>
+      </div>
+    </footer>
+
+    <!-- Struk untuk dicetak (hidden) -->
+  <div id="receipt-print" style="display:none">
+  <div class="text-center fw-bold">TOKO MITRA</div>
+  <div class="text-center">Jl. Contoh No.1, Jakarta</div>
+  <hr>
+  <div class="d-flex justify-content-between small">
+    <div><b>No:</b> <span id="receipt-number"></span></div>
+    <div><b>Tanggal:</b> <span id="receipt-date"></span></div>
+  </div>
+  <div class="section-title">Detail Belanja</div>
+  <div id="receipt-items"></div>
+  <hr>
+  <div class="d-flex justify-content-between small">
+    <div>Subtotal</div>
+    <div id="receipt-subtotal"></div>
+  </div>
+  <div class="d-flex justify-content-between small">
+    <div>PPN (10%)</div>
+    <div id="receipt-tax"></div>
+  </div>
+  <div class="d-flex justify-content-between small fw-bold">
+    <div>Total</div>
+    <div id="receipt-total"></div>
+  </div>
+  <hr>
+  <div class="d-flex justify-content-between small">
+    <div>Dibayar</div>
+    <div id="receipt-payment"></div>
+  </div>
+  <div class="d-flex justify-content-between small">
+    <div>Kembalian</div>
+    <div id="receipt-change"></div>
+  </div>
+  <hr>
+  <div class="text-center mt-2 small">Terima kasih telah berbelanja!</div>
+</div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- JavaScript -->
+    <script src="script/penjualan.js"></script>
+  </div>
+</body>
+
+</html>

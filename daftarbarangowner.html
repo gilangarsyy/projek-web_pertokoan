@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin | TokoKu</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- CSS Eksternal -->
+  <link rel="stylesheet" href="style/daftarbarang.css" />
+</head>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    
+    background-size: cover;
+    position: relative;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  
+    /* ========== VARIABEL WARNA ========== */
+    :root {
+      --nav-bg: rgba(15, 34, 81, 0.962);
+      --primary-text: #f1efec;
+      --accent: #ffcc00;
+      --card-bg: rgba(33, 34, 34, 0.286);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --dark-overlay: rgba(15, 15, 30, 0.5);
+    }
+
+    /* === TAMPILAN UTAMA === */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--primary-text);
+      background: linear-gradient(135deg, #0f1a2e, #1e3a5f);
+      min-height: 100vh;
+    }
+
+    /* === EFEK GLASSMORPHISM === */
+    .glass-card {
+      background-color: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      color: var(--primary-text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* === NAVBAR === */
+    .custom-navbar {
+      background-color: var(--nav-bg);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg custom-navbar navbar-dark fixed-top px-4 py-3">
+
+      <div class="container-fluid">
+
+        <!-- Nama Toko -->
+        <a class="navbar-brand fw-bold me-5 text-white brand" href="#">
+          <i class="bi bi-shop-window me-1"></i> TokoMitra
+        </a>
+
+        <!-- Tombol toggle untuk tampilan mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Isi utama navbar -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+          <!-- Menu utama di tengah -->
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+
+            <!-- Dashboard -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="dashboardowner.html">
+                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+              </a>
+            </li>
+
+            <!-- Daftar Barang -->
+            <li class="nav-item">
+              <a class="nav-link text-white active" href="daftarbarangowner.html">
+                <i class="bi bi-box me-1"></i> Daftar Barang
+              </a>
+            </li>
+
+             <!-- Manajemen stok -->
+            <li class="nav-item">
+              <a class="nav-link text-white " href="stokowner.html">
+                <i class="bi-sliders me-1"></i> Manajemen Stok
+              </a>
+            </li>
+
+            <!-- Manajemen Karyawan -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="karyawan.html">
+                <i class="bi-people me-1"></i> Karyawan
+              </a>
+            </li>
+
+            <!-- Penjualan -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="penggajian.html">
+                <i class=" bi-cash-coin me-1"></i> Penggajian
+              </a>
+            </li>
+
+            <!-- Laporan -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="laporanowner.html">
+                <i class="bi bi-clipboard-data"></i> Laporan
+              </a>
+            </li>
+
+            <!-- Riwayat -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="riwayatowner.html">
+                <i class="bi bi-clock-history me-1"></i> Riwayat
+              </a>
+            </li>
+          </ul>
+
+          <!-- Notifikasi dan Profil -->
+          <div class="d-flex align-items-center gap-2 order-2 order-md-3 ms-md-auto">
+
+            <!-- Notifikasi -->
+            <div class="dropdown">
+              <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="bi bi-bell-fill"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  3
+                  <span class="visually-hidden">notifikasi baru</span>
+                </span>
+              </button>
+
+              <ul class="dropdown-menu dropdown-menu-end mt-2 shadow notif-dropdown-custom">
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-order"><i class="bi bi-bag-check-fill"></i></span>
+                    Ada pesanan baru
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-warning"><i class="bi bi-exclamation-triangle-fill"></i></span>
+                    Stok hampir habis
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-success"><i class="bi bi-cash-coin"></i></span>
+                    Transaksi berhasil
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Dropdown Profil -->
+            <div class="dropdown">
+              <a class="btn btn-outline-light dropdown-toggle d-flex align-items-center" href="#" role="button"
+                id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle me-1"></i>
+                <span class="d-none d-md-inline">Owner</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end mt-2 shadow profile-dropdown-custom"
+                aria-labelledby="profileDropdown">
+                <li><a class="dropdown-item" href="profileowner.html"><i class="bi bi-person me-1"></i> Profil</a></li>
+               
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-right me-1"></i> Keluar</a>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </nav>
+
+  <div class="page-wrapper">
+
+
+    <!-- konten -->
+    <!-- MAIN CONTENT -->
+
+    <div class="container ">
+     <h2 class="text-white"><i class="bi bi-box me-2"></i>Daftar Barang</h2><br>
+
+      
+      <!-- Filter dan Search -->
+      <div class="filter-panel mb-3">
+        <div class="row align-items-end g-3">
+          <!-- Search -->
+          <div class="col-md-3">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0" id="search-icon">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" class="form-control border-start-0" placeholder="Cari nama produk..." id="searchInput"
+                aria-label="Cari Produk" aria-describedby="search-icon">
+            </div>
+          </div>
+
+          <!-- Kategori -->
+          <div class="col-md-2">
+            <select id="filter-category" class="form-select">
+              <option value="">Kategori</option>
+              <option value="minyakgoreng">Minyak Goreng</option>
+              <option value="minuman">Minuman</option>
+              <option value="snack">Snack</option>
+              <option value="beras">Beras</option>
+              <option value="skm">Susu Kental Manis</option>
+              <option value="bumbu">Bumbu Dapur</option>
+            </select>
+          </div>
+
+          <!-- Lokasi -->
+          <div class="col-md-2">
+            <select id="filter-location" class="form-select">
+              <option value="">Lokasi</option>
+              <option value="display">Display</option>
+              <option value="gudang">Gudang</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="col-md-2">
+            <select id="filter-status" class="form-select">
+              <option value="">Status</option>
+              <option value="tersedia">Tersedia</option>
+              <option value="habis">Habis</option>
+            </select>
+          </div>
+
+          <!-- Supplier -->
+          <div class="col-md-2">
+            <select id="filter-supplier" class="form-select">
+              <option value="">Supplier</option>
+              <option value="indofood">Indofood</option>
+              <option value="wings">Wings</option>
+              <option value="unilever">Unilever</option>
+              <option value="heinz">Heinz ABC</option>
+            </select>
+          </div>
+
+          <!-- Reset -->
+          <div class="col-md-1">
+            <button id="resetFilterBtn"
+              class="btn btn-sm btn-warning w-100 d-flex align-items-center justify-content-center gap-1 shadow-sm">
+              <i class="bi bi-arrow-counterclockwise fs-6"></i>
+              <span class="fw-semibold small">Reset</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Tambah & Export -->
+
+      <div class="d-flex justify-content-end align-items-center gap-2 mb-3 flex-wrap">
+        <!-- Export ke Excel -->
+
+        <button class="btn btn-outline-success btn-sm d-flex align-items-center gap-1 px-3 py-1" id="exportExcelBtn">
+          <i class="bi bi-box-arrow-down"></i>
+          <span class="fw-semibold small">Export</span>
+        </button>
+
+        <br>
+        <!-- Tambah Barang -->
+        <button class="btn btn-primary btn-sm d-flex align-items-center gap-1 px-3 py-1" data-bs-toggle="modal"
+          data-bs-target="#tambahProdukModal">
+          <i class="bi bi-plus-circle-fill"></i>
+          <span class="fw-semibold small">Tambah</span>
+        </button>
+      </div>
+      <br>
+
+
+
+      <!-- Produk Grid -->
+      <div class="row" id="product-list">
+
+        <!-- Minyak -->
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="minyakgoreng" data-location="display"
+          data-status="tersedia" data-supplier="indofood">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/bimoli.png" alt="Bimoli 1L">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Bimoli 1L</h5>
+              <p class="product-subtitle">Minyak Goreng</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>87/100</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="minyakgoreng" data-location="gudang"
+          data-status="tersedia" data-supplier="Tropical">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/tropical.png" alt="Tropical 2L">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Tropical 2L</h5>
+              <p class="product-subtitle">Minyak Goreng</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Gudang</span>
+                <span class="product-stock">Stok: <strong>45/100</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="minyakgoreng" data-location="gudang"
+          data-status="habis" data-supplier="Sunco">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/sunco.png" alt="Sunco 1L">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Sunco 1L</h5>
+              <p class="product-subtitle">Minyak Goreng</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status text-danger">Gudang</span>
+                <span class="product-stock">Stok: <strong>0/100</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="minyakgoreng" data-location="display"
+          data-status="tersedia" data-supplier="Kunci Mas">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/kuncimas.png" alt="Kunci Mas 1L">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Kunci Mas 1L</h5>
+              <p class="product-subtitle">Minyak Goreng</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>60/100</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SKM -->
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="skm" data-location="display"
+          data-status="tersedia" data-supplier="indofood">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/indomilk.png" alt="Indomilk Coklat 545g">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title"> Indomilk Full Cream 545g</h5>
+              <p class="product-subtitle">Susu Kental Manis</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>34/50</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="skm" data-location="gudang"
+          data-status="habis" data-supplier="Nestlé">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/nestle.png" alt="SKM Nestlé Carnation 495g">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">SKM Nestlé Carnation 495g</h5>
+              <p class="product-subtitle">Susu Kental Manis Putih</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status text-danger">Gudang</span>
+                <span class="product-stock">Stok: <strong>0/50</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="skm" data-location="display"
+          data-status="tersedia" data-supplier="Frisian Flag">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/frisianflag.png" alt="Frisian Flag SKM Putih 370g">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Frisian Flag SKM Gold 495g</h5>
+              <p class="product-subtitle">Susu Kental Manis</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>34/50</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="skm" data-location="display"
+          data-status="tersedia" data-supplier="indofood">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/indomilkcoklat.png" alt="Indomilk Coklat 545g">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title"> Indomilk Coklat 545g</h5>
+              <p class="product-subtitle">Minuman Susu</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>34/50</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minuman -->
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="minuman" data-location="gudang"
+          data-status="tersedia" data-supplier="wings">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/lemineral.png" alt="LeMineral 600ml">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">LeMineral 600ml</h5>
+              <p class="product-subtitle">Air Mineral</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Gudang</span>
+                <span class="product-stock">Stok: <strong>120/200</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="minuman" data-location="display"
+          data-status="tersedia" data-supplier="Aqua">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/aqua.png" alt="Aqua Botol 600ml">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Aqua Botol 600ml</h5>
+              <p class="product-subtitle">Air Mineral</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>80/100</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="minuman" data-location="gudang"
+          data-status="habis" data-supplier="Mizone">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/mizone.png" alt="Mizone Lychee 500ml">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Mizone Lychee 500ml</h5>
+              <p class="product-subtitle">Isotonik</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status text-danger">Gudang</span>
+                <span class="product-stock">Stok: <strong>0/80</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Lifebuoy -->
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="sabun" data-location="display"
+          data-status="tersedia" data-supplier="unilever">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/lifebuoy.png" alt="Lifebuoy Body Wash">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Lifebuoy Body Wash</h5>
+              <p class="product-subtitle">Sabun Cair</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>65/100</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Doritos -->
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="snack" data-location="gudang"
+          data-status="tersedia" data-supplier="indofood">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/doritos.png" alt="Doritos Keju">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Doritos Keju</h5>
+              <p class="product-subtitle">Snack</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Gudang</span>
+                <span class="product-stock">Stok: <strong>50/100</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Beras Ramos -->
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="beras" data-location="gudang"
+          data-status="tersedia" data-supplier="berasindo">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/beras.png" alt="Beras Ramos 5kg">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Beras Ramos 5kg</h5>
+              <p class="product-subtitle">Beras Premium</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Gudang</span>
+                <span class="product-stock">Stok: <strong>120/150</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saos -->
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="bumbu" data-location="display"
+          data-status="tersedia" data-supplier="heinz">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/saos.png" alt="Saus ABC 340ml">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Saus ABC 340ml</h5>
+              <p class="product-subtitle">Bumbu Dapur</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>95/120</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="bumbu" data-location="display"
+          data-status="tersedia" data-supplier="heinz">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/saoss.png" alt="ABC Sambal Pedas Dahsyat 335ml">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">ABC Sambal Pedas Dahsyat 335ml</h5>
+              <p class="product-subtitle">Bumbu Dapur</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>95/120</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-6 col-md-4 mb-4 col-lg-3 product-item" data-category="bumbu" data-location="gudang"
+          data-status="tersedia" data-supplier="unilever">
+          <div class="product-card">
+            <div class="product-image">
+              <img src="img/roiko.png" alt="Royco Kaldu Sapi 230g">
+            </div>
+            <div class="product-info">
+              <h5 class="product-title">Royco Kaldu Sapi 230g</h5>
+              <p class="product-subtitle">Bumbu Dapur</p>
+              <div class="product-meta d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-status">Display</span>
+                <span class="product-stock">Stok: <strong>78/100</strong></span>
+              </div>
+              <button class="btn-view"><i class="bi bi-eye"></i> Detail</button>
+            </div>
+          </div>
+        </div>
+
+
+
+
+      </div>
+
+
+
+
+      <!-- MOdal tambah produk -->
+
+      <!-- Modal Tambah Produk -->
+      <div class="modal fade" id="tambahProdukModal" tabindex="-1" aria-labelledby="tambahProdukModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content glass-modal border-0">
+            <div class="modal-header border-0">
+              <h5 class="modal-title fw-bold" id="tambahProdukModalLabel">
+                <i class="bi bi-plus-circle me-2"></i>Tambah Barang Baru
+              </h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+              <form id="formTambahProduk">
+
+                <div class="col-12">
+                  <label for="gambarProduk" class="form-label">Gambar Produk</label>
+                  <input type="file" class="form-control" id="gambarProduk" accept="image/*">
+                  <div class="mt-3">
+                    <img id="previewGambar" src="" alt="Preview Gambar" class="img-fluid rounded d-none shadow-sm"
+                      style="max-height: 200px;" />
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Nama Produk</label>
+                    <input type="text" class="form-control" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Stok</label>
+                    <input type="number" class="form-control" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Kategori</label>
+                    <select class="form-select" required>
+                      <option>Pilih Kategori</option>
+                      <option>Makanan</option>
+                      <option>Minuman</option>
+                      <option>Kebersihan</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Suplier</label>
+                    <input type="text" class="form-control" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Deskripsi</label>
+                    <textarea class="form-control" rows="3"></textarea>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Tanggal Kadaluarsa</label>
+                    <input type="date" class="form-control">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" required>
+                      <option>Aktif</option>
+                      <option>Nonaktif</option>
+                    </select>
+                  </div>
+                </div>
+              </form>
+
+            </div>
+            <div class="modal-footer border-0">
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+              <button type="submit" class="btn btn-success" form="formTambahProduk">
+                <i class="bi bi-check-circle me-1"></i> Simpan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Detail Produk Modal -->
+      <div class="modal fade" id="detailProdukModal" tabindex="-1" aria-labelledby="detailProdukModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content p-4 detail-modal-glass">
+            <div class="modal-header border-0">
+              <h5 class="modal-title fw-bold text-primary" id="detailProdukModalLabel">
+                <i class="bi bi-box-seam me-2"></i>Detail Produk
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+
+            <div class="modal-body">
+              <!-- Gambar Produk -->
+              <div class="text-center mb-4">
+                <img id="detailFotoProduk" src="" alt="Foto Produk" class="img-fluid rounded shadow-sm"
+                  style="max-height: 180px;">
+              </div>
+
+              <!-- Tampilan View Detail -->
+              <div class="row gy-3" id="viewDetailProduk">
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Nama Produk</label>
+                  <div class="fs-5" id="detailNamaProduk">-</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Kode Produk</label>
+                  <div class="fs-5" id="detailKodeProduk">-</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Kategori</label>
+                  <div class="fs-5" id="detailKategori">-</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Status</label>
+                  <div class="fs-5" id="detailStatusProduk">-</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Stok</label>
+                  <div class="fs-5" id="detailStok">-</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Lokasi</label>
+                  <div class="fs-5" id="detailLokasi">-</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Supplier</label>
+                  <div class="fs-5" id="detailSupplier">-</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Tanggal Diperbarui</label>
+                  <div class="fs-6" id="detailUpdated">-</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Tanggal Expired</label>
+                  <div class="fs-6" id="detailExpired">-</div>
+                </div>
+                <div class="col-12">
+                  <label class="fw-semibold text-muted">Deskripsi</label>
+                  <div class="fs-6" id="detailDeskripsi">-</div>
+                </div>
+              </div>
+
+              <!-- Mode Edit Produk -->
+              <form id="formEditProduk" class="row gy-3 d-none">
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Nama Produk</label>
+                  <input type="text" class="form-control" id="editNamaProduk">
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Kode Produk</label>
+                  <input type="text" class="form-control" id="editKodeProduk" readonly>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Kategori</label>
+                  <input type="text" class="form-control" id="editKategori">
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Status</label>
+                  <select class="form-select" id="editStatus">
+                    <option value="Tersedia">Tersedia</option>
+                    <option value="Habis">Habis</option>
+                    <option value="Nonaktif">Nonaktif</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Stok</label>
+                  <input type="number" class="form-control" id="editStok">
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Lokasi</label>
+                  <select class="form-select" id="editLokasi">
+                    <option value="Gudang">Gudang</option>
+                    <option value="Display">Display</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Supplier</label>
+                  <input type="text" class="form-control" id="editSupplier">
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Tanggal Diperbarui</label>
+                  <input type="date" class="form-control" id="editUpdated">
+                </div>
+                <div class="col-md-6">
+                  <label class="fw-semibold text-muted">Tanggal Expired</label>
+                  <input type="date" class="form-control" id="editExpired">
+                </div>
+                <div class="col-12">
+                  <label class="fw-semibold text-muted">Deskripsi</label>
+                  <textarea class="form-control" rows="3" id="editDeskripsi"></textarea>
+                </div>
+              </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer border-0">
+              <button type="button" class="btn btn-outline-danger" id="hapusBtn">
+                <i class="bi bi-trash"></i> Hapus
+              </button>
+              <button type="button" class="btn btn-outline-primary" id="editBtn">
+                <i class="bi bi-pencil-square"></i> Edit
+              </button>
+              <button type="submit" class="btn btn-primary d-none" id="saveBtn" form="formEditProduk">
+                <i class="bi bi-save"></i> Simpan
+              </button>
+              <button type="button" class="btn btn-secondary d-none" id="cancelBtn">
+                <i class="bi bi-x-circle"></i> Batal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- Footer -->
+  <footer class="text-center py-3 text-white small">
+    © 2025 TokoMitra. All rights reserved.
+    <a href="#" class="text-decoration-none text-warning ms-2">Kebijakan Privasi</a> |
+    <a href="#" class="text-decoration-none text-success">Syarat & Ketentuan</a>
+  </footer>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script src="script/daftarbarang.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+      crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+</body>
+
+</html>

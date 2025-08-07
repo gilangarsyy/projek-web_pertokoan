@@ -1,0 +1,112 @@
+  /* ANIMASI MASUK HALAMAN DAFTAR */
+    
+    /* Animasi untuk container utama - Muncul dari bawah dengan efek fade */
+    .auth-container {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    
+    /* Animasi untuk card pendaftaran - Efek scaling dari kecil ke besar */
+    .auth-card {
+        animation: scaleIn 0.6s 0.3s ease-out forwards;
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    
+    /* Animasi untuk navbar - Meluncur dari atas */
+    .custom-navbar {
+        animation: slideDown 0.5s ease-out forwards;
+        transform: translateY(-100%);
+    }
+    
+    /* Animasi untuk elemen header (logo, judul) - Muncul dengan fade */
+    .auth-header {
+        animation: fadeIn 0.8s 0.5s ease-out forwards;
+        opacity: 0;
+    }
+    
+    /* Animasi untuk form input - Muncul satu per satu */
+    .form-control {
+        animation: fadeInUp 0.5s ease-out forwards;
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    
+    /* Animasi untuk tombol daftar - Muncul dengan efek bounce */
+    .btn-auth {
+        animation: fadeInUp 0.6s 1s ease-out forwards, 
+                   pulse 2s 2s ease-in-out infinite;
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    
+    /* Animasi untuk footer - Muncul perlahan */
+    footer {
+        animation: fadeIn 1s 1.2s ease-out forwards;
+        opacity: 0;
+    }
+    
+    /* Keyframe untuk animasi fade in dan naik */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Keyframe untuk animasi scaling */
+    @keyframes scaleIn {
+        from {
+            transform: scale(0.9);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+    
+    /* Keyframe untuk animasi slide down */
+    @keyframes slideDown {
+        from {
+            transform: translateY(-100%);
+        }
+        to {
+            transform: translateY(0);
+        }
+    }
+    
+    /* Keyframe untuk animasi fade in sederhana */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    
+    /* Keyframe untuk animasi pulse (berdenyut) */
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.02);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+    
+    /* Mengatur delay untuk setiap input form */
+    .form-control:nth-child(1) { animation-delay: 0.6s; }
+    .form-control:nth-child(2) { animation-delay: 0.7s; }
+    .form-control:nth-child(3) { animation-delay: 0.8s; }
+    .form-control:nth-child(4) { animation-delay: 0.9s; }
+    .form-control:nth-child(5) { animation-delay: 1.0s; }

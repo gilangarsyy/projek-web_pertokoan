@@ -1,0 +1,405 @@
+/* ========== VARIABEL WARNA DARI DASHBOARD ========== */
+:root {
+  --nav-bg: rgba(15, 34, 81, 0.962); /* Warna navbar */
+  --primary-text: #f1efec; /* Warna teks utama */
+  --accent: #ffcc00; /* Warna aksen emas */
+  --card-bg: rgba(33, 34, 34, 0.286); /* Warna card */
+  --card-border: rgba(255, 255, 255, 0.12); /* Border card */
+  --dark-overlay: rgba(15, 15, 30, 0.5); /* Overlay gelap */
+  --gradient-start: #d3eff8; /* Start gradient brand */
+  --gradient-end: #f4aa0a; /* End gradient brand */
+  --stat-bg: rgba(20, 40, 80, 0.5); /* Background stat box */
+}
+
+/* Warna latar belakang navbar */
+.custom-navbar {
+  background-color: rgba(15, 34, 81, 0.962);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 10px 10px;
+   position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+/* Style untuk link navbar */
+.navbar-nav .nav-link {
+   color: #f1efec !important; 
+  transition: color 0.3s ease;
+  font-weight: bold;
+}
+
+/* Warna & efek untuk menu aktif */
+.navbar-nav .nav-link.active {
+  color: #ffcc00 !important; /* emas cerah */
+  font-weight: bold;
+  position: relative;
+}
+
+/* Ikon dalam menu aktif ikut berubah */
+.navbar-nav .nav-link.active i {
+  color: #ffcc00 !important;
+}
+
+/* Underline elegan */
+.navbar-nav .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #ffcc00;
+  border-radius: 2px;
+}
+
+/* Hover efek untuk semua nav-link */
+.navbar-nav .nav-link:hover {
+  color: #ffcc00 !important;
+  transition: color 0.3s ease;
+}
+
+/* Hover ikon ikut berubah */
+.navbar-nav .nav-link:hover i {
+  color: #ffcc00 !important;
+  transition: color 0.3s ease;
+}
+
+/* === BACKGROUND FULL PAGE === */
+
+/* === LAYER OVERLAY & BLUR === */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  background-size: cover;
+  filter: blur(8px); /* efek blur background */
+  z-index: -2;
+}
+
+/* === LAPISAN GELAP TRANSPARAN AGAR TEKS TERLIHAT === */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 15, 30, 0.5); /* efek gelap transparan */
+  z-index: -1;
+}
+
+/* === KONTEN UTAMA DENGAN EFEK TRANSPARAN === */
+.content-container {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+
+/* Style untuk card dengan efek glassmorphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08); /* transparan putih */
+  backdrop-filter: blur(10px); /* blur latar belakang */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2rem;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Membuat wrapper full tinggi layar */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Wrapper fleksibel vertikal */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Konten utama mengambil ruang tersedia */
+.page-wrapper > main {
+  flex: 1;
+}
+
+/* ====== Glassmorphism Style ====== */
+.glass-card {
+  background-color: rgba(33, 34, 34, 0.286);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ====== Welcome Card Specific ====== */
+.welcome-card {
+  padding: 2rem;
+  color: #fff;
+  transition: box-shadow 0.3s ease;
+}
+
+.welcome-card:hover {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+}
+
+/* ====== Brand Gradient Text ====== */
+.brand-name {
+  background-image: linear-gradient(135deg, #d3eff8, #f4aa0a);
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+/* ====== Icon Box ====== */
+.icon-box i {
+  font-size: 2.5rem;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+/* ===== Stat Box Glass Style ===== */
+.stat-box {
+  background-color: rgba(20, 40, 80, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  transition: box-shadow 0.3s ease;
+  color: #fff;
+}
+
+.stat-box:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Icon Wrapper ===== */
+.icon-wrapper {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+/* ===== Gradien Khusus per Statistik ===== */
+.gradient-in {
+  background: linear-gradient(135deg, #00c9a7, #007c8c);
+}
+
+.gradient-out {
+  background: linear-gradient(135deg, #ff6a5e, #c93a3a);
+}
+
+.gradient-sales {
+  background: linear-gradient(135deg, #ffa600, #ff6f00);
+}
+
+.gradient-stock {
+  background: linear-gradient(135deg, #3a86ff, #4361ee);
+}
+
+/* ===== Subteks Kartu ===== */
+.stat-subtext {
+  font-size: 0.875rem;
+  color: #d0d0d0;
+}
+
+/* ===== Responsive Padding (opsional) ===== */
+@media (max-width: 768px) {
+  .icon-wrapper {
+    width: 45px;
+    height: 45px;
+    font-size: 1.25rem;
+  }
+
+  .stat-subtext {
+    font-size: 0.8rem;
+  }
+}
+
+/* grafik dan riwayat aktivitas */
+
+/* ===== Grafik & Kartu Riwayat ===== */
+canvas {
+  width: 100% !important;
+}
+
+/* ===== Timeline Style ===== */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.timeline li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  border: 2px solid #0d6efd;
+}
+
+.timestamp {
+  font-size: 0.8rem;
+  color: #adb5bd;
+}
+
+.activity {
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+/* dropdown notif */
+.notif-dropdown-custom {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 190px;
+  right: 0;
+  left: auto;
+  transform: translateX(-8px); /* Sedikit geser ke kanan */
+  z-index: 9999;
+}
+
+.notif-dropdown-custom .dropdown-item {
+  padding: 10px 15px;
+  transition: background-color 0.2s ease;
+  font-size: 0.95rem;
+  white-space: normal;
+}
+
+.notif-dropdown-custom .dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.notif-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.85rem;
+}
+
+.notif-order {
+  background-color: #3498db;
+}
+
+.notif-warning {
+  background-color: #f39c12;
+}
+
+.notif-success {
+  background-color: #27ae60;
+}
+
+/* 🌐 RESPONSIVE MOBILE FIX */
+@media (max-width: 576px) {
+  .notif-dropdown-custom {
+    left: 0 !important;
+    right: 0 !important;
+    transform: translateX(20px); /* Geser kanan sedikit */
+    min-width: 50vw;
+    max-width: 90vw;
+  }
+}
+
+/* style profile */
+.profile-dropdown-custom {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 190px;
+  max-width: 220px;
+  padding: 8px 0;
+  z-index: 9999;
+}
+
+.profile-dropdown-custom .dropdown-item {
+  padding: 10px 15px;
+  transition: background-color 0.2s ease;
+  font-size: 0.95rem;
+  white-space: normal;
+}
+
+.profile-dropdown-custom .dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.profile-dropdown-custom .dropdown-item {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .profile-dropdown-custom {
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(15px);
+    min-width: 50vw;
+    max-width: 85vw;
+  }
+}
+
+/* animasi icon laporan */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.floating {
+  animation: float 2.5s ease-in-out infinite;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background-color: var(--nav-bg) !important;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ========== RESPONSIVE ADJUSTMENTS ========== */
+@media (max-width: 768px) {
+  .welcome-text h2 {
+    font-size: 1.5rem;
+  }
+  
+  .performance-cards .col-md-3 {
+    margin-bottom: 1rem;
+  }
+  
+  .stat-box {
+    margin-bottom: 1rem;
+  }
+}

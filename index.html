@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TokoMitra</title>
+    <!-- Load Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Load Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="animation/index.css">
+    <style>
+        /* ========== VARIABEL WARNA ========== */
+        :root {
+          --nav-bg: rgba(15, 34, 81, 0.962);
+          --primary-text: #f1efec;
+          --accent: #ffcc00;
+          --card-bg: rgba(33, 34, 34, 0.286);
+          --card-border: rgba(255, 255, 255, 0.12);
+          --dark-overlay: rgba(15, 15, 30, 0.5);
+        }
+
+        /* === TAMPILAN UTAMA === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-text);
+            background: linear-gradient(135deg, #0f1a2e, #1e3a5f);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === EFEK GLASSMORPHISM === */
+        .glass-card {
+          background-color: var(--card-bg);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid var(--card-border);
+          border-radius: 16px;
+          color: var(--primary-text);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* === NAVBAR === */
+        .custom-navbar {
+          background-color: var(--nav-bg);
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === CONTAINER LOGIN === */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            padding: 2rem 0;
+        }
+
+        /* === CARD LOGIN === */
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 2.5rem;
+            margin: 1rem;
+        }
+
+        /* === TOMBOL PILIHAN LOGIN === */
+        .login-option-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--primary-text);
+        }
+        
+        .login-option-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .login-option-btn.active {
+            background-color: var(--accent);
+            color: #1e3a5f;
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar ">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="bi bi-shop me-2"></i>
+                <span>TokoMitra</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Container Utama Login -->
+    <div class="auth-container">
+        <!-- Card Login -->
+        <div class="glass-card auth-card">
+            <div class="text-center mb-4">
+                <i class="bi bi-shop text-warning" style="font-size: 2.5rem;"></i>
+                <h2 class="mt-3">Masuk ke TokoMitra</h2>
+                <p class="text-muted">Pilih jenis akun untuk melanjutkan</p>
+            </div>
+            
+            <!-- Pilihan Login -->
+            <div class="d-flex gap-3 mb-4">
+                <button type="button" class="login-option-btn active flex-grow-1" id="admin-login-btn">
+                    <i class="bi bi-person-fill-gear me-2"></i> Admin
+                </button>
+                <button type="button" class="login-option-btn flex-grow-1" id="owner-login-btn">
+                    <i class="bi bi-person-fill me-2"></i> Owner
+                </button>
+            </div>
+            
+            <!-- Form Login -->
+            <form id="login-form">
+                <div class="mb-3">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control bg-dark text-white" id="loginEmail" placeholder="nama@contoh.com" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input type="password" class="form-control bg-dark text-white" id="loginPassword" placeholder="Minimal 8 karakter" required>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Ingat saya</label>
+                    </div>
+                    <a href="#" class="text-warning text-decoration-none">Lupa password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-warning w-100 fw-bold">
+                    <i class="bi bi-box-arrow-in-right me-2"></i> Masuk
+                </button>
+
+                <!-- Tambahan: Link untuk daftar -->
+                <div class="text-center mt-3">
+                    <p class="text-white">Belum punya akun? <a href="register.html" class="text-warning">Daftar disini</a></p>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Footer -->
+         <footer class="text-center py-3 text-white small">
+    © 2025 TokoMitra. All rights reserved.
+    <a href="#" class="text-decoration-none text-warning ms-2">Kebijakan Privasi</a> |
+    <a href="#" class="text-decoration-none text-success">Syarat & Ketentuan</a>
+  </footer>
+    </div>
+
+    <!-- Load Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Data dummy untuk login 
+        const dummyUsers = [
+            { email: 'admin@tokomitra.com', password: 'Admin123', role: 'admin', name: 'Admin Utama' },
+            { email: 'staff@tokomitra.com', password: 'Staff123', role: 'admin', name: 'Staff Toko' },
+            { email: 'owner@tokomitra.com', password: 'Owner123', role: 'owner', name: 'Pemilik Toko' },
+            { email: 'manager@tokomitra.com', password: 'Manager123', role: 'owner', name: 'Manajer' }
+        ];
+
+        // Variabel untuk menyimpan jenis login yang dipilih
+        let loginType = 'admin';
+
+        // Fungsi untuk menangani login
+        function handleLogin(email, password) {
+            // Cari user yang sesuai
+            const user = dummyUsers.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Simpan data user ke sessionStorage (akan hilang ketika tab ditutup)
+                sessionStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Redirect ke dashboard sesuai role
+                if (user.role === 'admin') {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    window.location.href = 'dashboardowner.html';
+                }
+                return true;
+            } else {
+                alert('Email atau password salah!');
+                return false;
+            }
+        }
+
+        // Event listener untuk tombol pilihan login
+        document.getElementById('admin-login-btn').addEventListener('click', function() {
+            this.classList.add('active');
+            document.getElementById('owner-login-btn').classList.remove('active');
+            loginType = 'admin';
+        });
+
+        document.getElementById('owner-login-btn').addEventListener('click', function() {
+            this.classList.add('active');
+            document.getElementById('admin-login-btn').classList.remove('active');
+            loginType = 'owner';
+        });
+
+        // Event listener untuk form login
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Validasi input
+            if (!email || !password) {
+                alert('Email dan password harus diisi!');
+                return;
+            }
+            
+            // Proses login
+            handleLogin(email, password);
+        });
+    </script>
+</body>
+</html>

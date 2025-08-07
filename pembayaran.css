@@ -1,0 +1,152 @@
+/* ===== LATAR DAN FONT ===== */
+
+
+/* Container */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.page-wrapper > main {
+  flex: 1;
+}
+.content-container {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+
+/* Warna latar belakang navbar */
+.custom-navbar {
+  background-color: rgba(15, 34, 81, 0.962);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 10px 10px;
+   position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+/* Warna & efek untuk menu aktif */
+.navbar-nav .nav-link.active {
+  color: #ffcc00 !important; /* emas cerah */
+  font-weight: bold;
+  position: relative;
+}
+
+/* Ikon dalam menu aktif ikut berubah */
+.navbar-nav .nav-link.active i {
+  color: #ffcc00 !important;
+}
+
+/* Underline elegan */
+.navbar-nav .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #ffcc00;
+  border-radius: 2px;
+}
+
+/* Hover efek untuk semua nav-link */
+.navbar-nav .nav-link:hover {
+  color: #ffcc00 !important;
+  transition: color 0.3s ease;
+}
+
+/* Hover ikon ikut berubah */
+.navbar-nav .nav-link:hover i {
+  color: #ffcc00 !important;
+  transition: color 0.3s ease;
+}
+
+
+
+
+/* ===== KARTU & SEKSI ===== */
+.payment-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+.payment-card .card-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem;
+  background-color: transparent;
+}
+.payment-card .card-body {
+  padding: 1.5rem;
+}
+
+/* ===== FORM INPUT & GROUP ===== */
+.form-control,
+.input-group-text {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+.form-control::placeholder {
+  color: #ccc;
+}
+.input-group-text {
+  color: #fff;
+}
+
+/* ===== BUTTON STYLE ===== */
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-info,
+.btn-outline-warning {
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.btn-outline-primary:hover,
+.btn-outline-success:hover,
+.btn-outline-info:hover,
+.btn-outline-warning:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Proses Pembayaran */
+#processPayment {
+  border-radius: 1rem;
+  font-weight: bold;
+}
+
+/* ===== PAYMENT METHOD SECTION ===== */
+.payment-method {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+.payment-method.active {
+  border: 2px solid #ffc107;
+}
+.method-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.method-header h6 {
+  color: #fff;
+}
+
+/* Kembalian */
+.change-info span {
+  color: #fff;
+}
+
+
+

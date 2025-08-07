@@ -1,0 +1,365 @@
+/* ========== VARIABEL WARNA DARI DASHBOARD ========== */
+:root {
+  --nav-bg: rgba(15, 34, 81, 0.962); /* Warna navbar */
+  --primary-text: #f1efec; /* Warna teks utama */
+  --accent: #ffcc00; /* Warna aksen emas */
+  --card-bg: rgba(33, 34, 34, 0.286); /* Warna card */
+  --card-border: rgba(255, 255, 255, 0.12); /* Border card */
+  --dark-overlay: rgba(15, 15, 30, 0.5); /* Overlay gelap */
+  --gradient-start: #d3eff8; /* Start gradient brand */
+  --gradient-end: #f4aa0a; /* End gradient brand */
+  --stat-bg: rgba(20, 40, 80, 0.5); /* Background stat box */
+}
+
+/* ========== GLOBAL STYLES ========== */
+body {
+  margin: 0;
+  padding: 0;
+  background: url('../img/toko.jpg') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--primary-text);
+}
+
+/* Efek blur dan overlay gelap untuk background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  background-size: cover;
+  filter: blur(8px);
+  z-index: -2;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--dark-overlay);
+  z-index: -1;
+}
+
+/* ========== NAVBAR (SESUAI DASHBOARD) ========== */
+.custom-navbar {
+  background-color: var(--nav-bg) !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 10px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.navbar-nav .nav-link {
+  color: var(--primary-text) !important;
+  transition: color 0.3s ease;
+  font-weight: bold;
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link.active i {
+  color: var(--accent) !important;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:hover i {
+  color: var(--accent) !important;
+}
+
+.navbar-nav .nav-link.active::after {
+  background-color: var(--accent);
+}
+
+/* ========== GLASS CARD EFFECT (SESUAI DASHBOARD) ========== */
+.glass-card {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== WELCOME CARD ========== */
+.welcome-card {
+  background: rgba(63, 55, 201, 0.2) !important;
+  border: 1px solid rgba(76, 201, 240, 0.3) !important;
+}
+
+.brand-name {
+  background-image: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+/* ========== STATISTIK LAPORAN PENJUALAN ========== */
+.stat-cards-container {
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.stat-card .icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card .icon-wrapper i {
+    font-size: 1.25rem;
+    color: white;
+}
+
+.stat-card h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.stat-card .stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.25rem;
+}
+
+.stat-card .stat-subtext {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Gradien Warna untuk Setiap Kartu */
+.gradient-sales {
+    background: linear-gradient(135deg, #ffa600, #ff6f00);
+}
+
+.gradient-target {
+    background: linear-gradient(135deg, #00c9a7, #007c8c);
+}
+
+.gradient-orders {
+    background: linear-gradient(135deg, #3a86ff, #4361ee);
+}
+
+.gradient-commission {
+    background: linear-gradient(135deg, #9d4edd, #5a189a);
+}
+
+/* Animasi */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.fade-in-delay-1 { animation-delay: 0.1s; }
+.fade-in-delay-2 { animation-delay: 0.2s; }
+.fade-in-delay-3 { animation-delay: 0.3s; }
+.fade-in-delay-4 { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+    
+    .stat-card .icon-wrapper {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-card h6 {
+        font-size: 0.9rem;
+    }
+    
+    .stat-card .stat-value {
+        font-size: 1.1rem;
+    }
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-wrapper {
+  position: relative;
+}
+
+.progress-bar {
+  background-color: rgba(255, 255, 255, 0.2);
+  height: 20px;
+  border-radius: 10px;
+}
+
+.progress-fill {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1s ease-in-out;
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  color: var(--primary-text);
+}
+
+/* ========== TABEL PENJUALAN ========== */
+.table-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table {
+  background: rgba(30, 41, 59, 0.7) !important;
+  backdrop-filter: blur(10px);
+  margin-bottom: 0;
+  color: var(--primary-text);
+}
+
+.table th {
+  background: rgba(63, 55, 201, 0.3) !important;
+  font-weight: 600;
+}
+
+.table tr {
+  transition: all 0.3s ease;
+}
+
+.table tr:hover {
+  background: rgba(76, 201, 240, 0.1) !important;
+}
+
+/* ========== PERFORMANCE CARDS ========== */
+.performance-card {
+  transition: all 0.3s ease;
+  height: 100%;
+  background-color: var(--stat-bg);
+}
+
+.performance-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.performance-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 0.5rem;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+  background-color: var(--nav-bg);
+  border-color: var(--nav-bg);
+}
+
+.btn-primary:hover {
+  background-color: #0a1a3a;
+  border-color: #0a1a3a;
+}
+
+.btn-outline-light {
+  color: var(--primary-text);
+  border-color: var(--primary-text);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ========== FORM CONTROLS ========== */
+.form-control, .form-select {
+  background-color: rgba(30, 41, 59, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: var(--primary-text) !important;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 0.25rem rgba(255, 204, 0, 0.25) !important;
+}
+
+/* ========== ANIMATIONS (SESUAI DASHBOARD) ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background-color: var(--nav-bg) !important;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ========== RESPONSIVE ADJUSTMENTS ========== */
+@media (max-width: 768px) {
+  .welcome-text h2 {
+    font-size: 1.5rem;
+  }
+  
+  .performance-cards .col-md-3 {
+    margin-bottom: 1rem;
+  }
+  
+  .stat-box {
+    margin-bottom: 1rem;
+  }
+}

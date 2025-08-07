@@ -1,0 +1,123 @@
+/* ========== BACKGROUND & FONT ========== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  height: 140vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  backdrop-filter: blur(4px);
+  background: url('inventory.jpg') no-repeat center center/cover;
+}
+
+/* Efek gradasi untuk teks merek TokoMitra */
+.brand-text {
+  background: linear-gradient(to right, #fbc531, #e67e22); /* kuning ke oranye */
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+
+/* ========== NAVBAR STYLING ========== */
+/* === Navbar Hover & Active Animation === */
+.navbar .nav-link {
+  position: relative;
+  color: white;
+  padding: 8px 12px;
+  transition: color 0.3s ease;
+  overflow: hidden;
+}
+
+/* Hover effect: garis bawah animasi dari kiri */
+.navbar .nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #ffc107;
+  transition: width 0.4s ease-in-out;
+}
+
+.navbar .nav-link:hover::before {
+  width: 100%;
+}
+
+/* Aktif: warna dan underline permanen */
+.navbar .nav-link.active {
+  color: #ffc107 !important;
+  font-weight: 600;
+}
+
+.navbar .nav-link.active::before {
+  width: 100%;
+}
+
+/* Optional: hover gradien warna */
+.navbar .nav-link:hover {
+  color: #ffd65c;
+}
+
+
+.glass-nav {
+  background-color: rgba(31, 31, 31, 0.585);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-nav .nav-item {
+  margin-left: 1rem; /* Bisa ubah jadi 1.5rem atau sesuai kebutuhan */
+}
+
+/* Dropdown Notifikasi */
+.custom-dropdown {
+  min-width: 300px;
+  border-radius: 12px;
+  background-color: #fff;
+  padding: 0.5rem 0;
+  animation: fadeInDown 0.3s ease-in-out;
+}
+
+.dropdown-header {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #3f37c9;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 0.5rem;
+}
+
+.dropdown-item {
+  font-size: 0.9rem;
+  padding: 0.6rem 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f5f5f5;
+  color: #212529;
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: rgba(255, 0, 0, 0.05);
+  color: #dc3545;
+}
+
+
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease-out forwards;
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(1px);
+  }
+}
+

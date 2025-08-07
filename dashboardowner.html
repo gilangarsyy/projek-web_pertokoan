@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Owner - TokoMitra</title>
+  <!-- Load Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Load Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <link rel="stylesheet" href="style/daftarbarang.css">
+
+  <style>
+    /* ========== VARIABEL WARNA ========== */
+    :root {
+      --nav-bg: rgba(15, 34, 81, 0.962);
+      --primary-text: #f1efec;
+      --accent: #ffcc00;
+      --card-bg: rgba(33, 34, 34, 0.286);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --dark-overlay: rgba(15, 15, 30, 0.5);
+    }
+
+    /* === TAMPILAN UTAMA === */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--primary-text);
+      background: linear-gradient(135deg, #0f1a2e, #1e3a5f);
+      min-height: 100vh;
+    }
+
+    /* === EFEK GLASSMORPHISM === */
+    .glass-card {
+      background-color: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      color: var(--primary-text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* === CARD STATS === */
+    .stat-card {
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* === CHART CONTAINER === */
+    .chart-container {
+      height: 300px;
+      position: relative;
+    }
+
+    /* === TABEL TRANSAKSI === */
+    .transaction-table {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    /* Style tambahan untuk dropdown dan chart */
+    .dropdown-menu {
+      z-index: 1100;
+    }
+    
+    .navbar-collapse {
+      overflow: visible;
+    }
+    
+    #salesChart {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg custom-navbar navbar-dark px-4 py-3">
+    <div class="container-fluid">
+      <!-- Nama Toko -->
+      <a class="navbar-brand fw-bold me-5 text-white brand" href="kelompok.html">
+        <i class="bi bi-shop-window me-1"></i> TokoMitra
+      </a>
+
+      <!-- Tombol toggle untuk tampilan mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Isi utama navbar -->
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <!-- Menu utama di tengah -->
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+          <!-- Dashboard -->
+          <li class="nav-item">
+            <a class="nav-link text-white active" href="dashboardowner.html">
+              <i class="bi bi-speedometer2 me-1"></i> Dashboard
+            </a>
+          </li>
+
+          <!-- Daftar Barang -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="daftarbarangowner.html">
+              <i class="bi bi-box me-1"></i> Daftar Barang
+            </a>
+          </li>
+
+          <!-- Manajemen stok -->
+          <li class="nav-item">
+            <a class="nav-link text-white " href="stokowner.html">
+              <i class="bi-sliders me-1"></i> Manajemen Stok
+            </a>
+          </li>
+
+          <!-- Manajemen Karyawan -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="karyawan.html">
+              <i class="bi-people me-1"></i> Karyawan
+            </a>
+          </li>
+
+          <!-- Penjualan -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="penggajian.html">
+              <i class=" bi-cash-coin me-1"></i> Penggajian
+            </a>
+          </li>
+
+          <!-- Laporan -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="laporanowner.html">
+              <i class="bi bi-clipboard-data"></i> Laporan
+            </a>
+          </li>
+
+          <!-- Riwayat -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="riwayatowner.html">
+              <i class="bi bi-clock-history me-1"></i> Riwayat
+            </a>
+          </li>
+        </ul>
+
+        <!-- Notifikasi dan Profil -->
+        <div class="d-flex align-items-center gap-2 order-2 order-md-3 ms-md-auto">
+          <!-- Notifikasi -->
+          <div class="dropdown">
+            <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="bi bi-bell-fill"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                3
+                <span class="visually-hidden">notifikasi baru</span>
+              </span>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end mt-2 shadow notif-dropdown-custom">
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                  <span class="notif-icon notif-order"><i class="bi bi-bag-check-fill"></i></span>
+                  Ada pesanan baru
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                  <span class="notif-icon notif-warning"><i class="bi bi-exclamation-triangle-fill"></i></span>
+                  Stok hampir habis
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                  <span class="notif-icon notif-success"><i class="bi bi-cash-coin"></i></span>
+                  Transaksi berhasil
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dropdown Profil -->
+          <div class="dropdown">
+            <a class="btn btn-outline-light dropdown-toggle d-flex align-items-center" href="#" role="button"
+              id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle me-1"></i>
+              <span class="d-none d-md-inline">Owner</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end mt-2 shadow profile-dropdown-custom"
+              aria-labelledby="profileDropdown">
+              <li><a class="dropdown-item" href="profileowner.html"><i class="bi bi-person me-1"></i> Profil</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-right me-1"></i> Keluar</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container py-4">
+    <!-- Header Dashboard -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard Owner</h2>
+      <div class="text-white">Terakhir diperbarui: <span id="last-updated">10 Juni 2024, 15:30 WIB</span></div>
+    </div>
+
+    <!-- Statistik Cepat -->
+    <div class="row mb-4">
+      <!-- Total Penjualan -->
+      <div class="col-md-3 col-6 mb-3">
+        <div class="glass-card stat-card p-3 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h6 class="text-white mb-1">Total Penjualan</h6>
+              <h3 class="text-warning mb-0">Rp12.450.000</h3>
+              <small class="text-success"><i class="bi bi-arrow-up"></i> 15% dari minggu lalu</small>
+            </div>
+            <div class="bg-warning rounded p-2">
+              <i class="bi bi-cash-stack text-dark"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laba Bersih -->
+      <div class="col-md-3 col-6 mb-3">
+        <div class="glass-card stat-card p-3 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h6 class="text-white mb-1">Laba Bersih</h6>
+              <h3 class="text-warning mb-0">Rp3.735.000</h3>
+              <small class="text-success"><i class="bi bi-arrow-up"></i> 12% dari minggu lalu</small>
+            </div>
+            <div class="bg-warning rounded p-2">
+              <i class="bi bi-graph-up-arrow text-dark"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Produk -->
+      <div class="col-md-3 col-6 mb-3">
+        <div class="glass-card stat-card p-3 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h6 class="text-white mb-1">Total Produk</h6>
+              <h3 class="text-warning mb-0">128</h3>
+              <small class="text-success">12 produk baru bulan ini</small>
+            </div>
+            <div class="bg-warning rounded p-2">
+              <i class="bi bi-box-seam text-dark"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karyawan Aktif -->
+      <div class="col-md-3 col-6 mb-3">
+        <div class="glass-card stat-card p-3 h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h6 class="text-white mb-1">Karyawan Aktif</h6>
+              <h3 class="text-warning mb-0">5</h3>
+              <small class="text-success">2 admin, 3 kasir</small>
+            </div>
+            <div class="bg-warning rounded p-2">
+              <i class="bi bi-people-fill text-dark"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Baris Grafik dan Aktivitas -->
+    <div class="row">
+      <!-- Grafik Penjualan -->
+     <div class="col-lg-8 mb-4">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="bi bi-bar-chart-line me-2"></i>
+                            <span id="chartTitle">Grafik Penjualan Bulan Ini</span>
+                            <span class="period-badge ms-2">Agustus 2025</span>
+                        </h5>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button"
+                                id="chartTypeDropdown" data-bs-toggle="dropdown">
+                                Bulanan
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item chart-type-option" href="#" data-type="harian">Harian</a>
+                                </li>
+                                <li><a class="dropdown-item chart-type-option active" href="#"
+                                        data-type="bulanan">Bulanan</a></li>
+                                <li><a class="dropdown-item chart-type-option" href="#" data-type="tahunan">Tahunan</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <!-- Canvas untuk grafik Chart.js -->
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+      <!-- Aktivitas Terkini -->
+      <div class="col-lg-4 mb-4">
+        <div class="glass-card p-3 h-100">
+          <h5 class="mb-3"><i class="bi bi-activity me-2"></i>Aktivitas Terkini</h5>
+          <div class="activity-list">
+            <div class="d-flex mb-3">
+              <div class="flex-shrink-0 text-warning me-3">
+                <i class="bi bi-cash-coin" style="font-size: 1.5rem;"></i>
+              </div>
+              <div>
+                <small class="text-success">10 menit lalu</small>
+                <p class="mb-0">Transaksi besar Rp1.250.000 oleh Admin1</p>
+              </div>
+            </div>
+            <div class="d-flex mb-3">
+              <div class="flex-shrink-0 text-warning me-3">
+                <i class="bi bi-box-seam" style="font-size: 1.5rem;"></i>
+              </div>
+              <div>
+                <small class="text-success">35 menit lalu</small>
+                <p class="mb-0">Stok produk "Kopi Arabica" diperbarui</p>
+              </div>
+            </div>
+            <div class="d-flex mb-3">
+              <div class="flex-shrink-0 text-warning me-3">
+                <i class="bi bi-exclamation-triangle" style="font-size: 1.5rem;"></i>
+              </div>
+              <div>
+                <small class="text-success">1 jam lalu</small>
+                <p class="mb-0">5 produk hampir habis</p>
+              </div>
+            </div>
+            <div class="d-flex">
+              <div class="flex-shrink-0 text-warning me-3">
+                <i class="bi bi-person-plus" style="font-size: 1.5rem;"></i>
+              </div>
+              <div>
+                <small class="text-success">2 jam lalu</small>
+                <p class="mb-0">Admin baru ditambahkan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Baris Bawah -->
+    <div class="row">
+      <!-- Produk Terlaris -->
+      <div class="col-lg-6 mb-4">
+        <div class="glass-card p-3 h-100">
+          <h5 class="mb-3"><i class="bi bi-trophy me-2"></i>5 Produk Terlaris</h5>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Terjual</th>
+                  <th>Pendapatan</th>
+                  <th>Laba</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Kopi Arabica 250gr</td>
+                  <td>45</td>
+                  <td>Rp1.125.000</td>
+                  <td class="text-success">Rp337.500</td>
+                </tr>
+                <tr>
+                  <td>Teh Hijau Premium</td>
+                  <td>32</td>
+                  <td>Rp960.000</td>
+                  <td class="text-success">Rp288.000</td>
+                </tr>
+                <tr>
+                  <td>Gula Aren 500gr</td>
+                  <td>28</td>
+                  <td>Rp420.000</td>
+                  <td class="text-success">Rp126.000</td>
+                </tr>
+                <tr>
+                  <td>Susu Almond</td>
+                  <td>25</td>
+                  <td>Rp625.000</td>
+                  <td class="text-success">Rp187.500</td>
+                </tr>
+                <tr>
+                  <td>Biskuit Gandum</td>
+                  <td>20</td>
+                  <td>Rp300.000</td>
+                  <td class="text-success">Rp90.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaksi Terakhir -->
+      <div class="col-lg-6 mb-4">
+        <div class="glass-card p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="bi bi-receipt me-2"></i>5 Transaksi Terakhir</h5>
+            <a href="laporanowner.html#detailTransaksi" class="btn btn-outline-light btn-sm">Lihat Semua</a>
+          </div>
+          <div class="transaction-table">
+            <table class="table table-dark table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Waktu</th>
+                  <th>Total</th>
+                  <th>Kasir</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#TRX-2024-058</td>
+                  <td>10 Jun, 15:20</td>
+                  <td>Rp325.000</td>
+                  <td>Admin1</td>
+                </tr>
+                <tr>
+                  <td>#TRX-2024-057</td>
+                  <td>10 Jun, 14:45</td>
+                  <td>Rp175.000</td>
+                  <td>Kasir1</td>
+                </tr>
+                <tr>
+                  <td>#TRX-2024-056</td>
+                  <td>10 Jun, 13:30</td>
+                  <td>Rp420.000</td>
+                  <td>Admin1</td>
+                </tr>
+                <tr>
+                  <td>#TRX-2024-055</td>
+                  <td>10 Jun, 12:15</td>
+                  <td>Rp250.000</td>
+                  <td>Kasir2</td>
+                </tr>
+                <tr>
+                  <td>#TRX-2024-054</td>
+                  <td>10 Jun, 11:05</td>
+                  <td>Rp180.000</td>
+                  <td>Kasir1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 text-white small">
+    © 2025 TokoMitra. All rights reserved.
+    <a href="#" class="text-decoration-none text-warning ms-2">Kebijakan Privasi</a> |
+    <a href="#" class="text-decoration-none text-success">Syarat & Ketentuan</a>
+  </footer>
+
+  
+
+  <!-- Load Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Load Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script/laporanowner.js"></script>
+
+  
+   
+</body>
+</html>

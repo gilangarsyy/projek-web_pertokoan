@@ -1,0 +1,154 @@
+:root {
+    --primary-color: #0b2347; /* Warna biru tua untuk navbar dan aksen */
+    --secondary-color: #1e90ff; /* Biru terang untuk tombol dan efek */
+    --accent-color: #ff6b6b; /* Warna aksen untuk error atau alert */
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-blur: blur(12px);
+}
+
+body {
+    background: linear-gradient(135deg, #0b2347, #1e3c72);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+}
+
+/* Login Container Style */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: url('bg-blur.jpg') no-repeat center center / cover;
+}
+
+/* Login Card */
+.login-card {
+    background: var(--glass-bg);
+    border-radius: 20px;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    max-width: 900px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+/* Left panel login */
+.login-left {
+    background: linear-gradient(135deg, var(--primary-color), #122f5c);
+    color: white;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+/* Right side login form */
+.login-right {
+    padding: 60px 40px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+}
+
+/* Brand/logo style */
+.brand-logo {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+/* Floating input field */
+.form-floating {
+    margin-bottom: 1.5rem;
+}
+
+/* Input box */
+.form-control {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.form-control:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Login button */
+.btn-login {
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-weight: 600;
+    width: 100%;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    background: #1971c2;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(30, 144, 255, 0.3);
+}
+
+/* Back button */
+.btn-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    background: rgba(255,255,255,0.3);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Demo credentials */
+.demo-credentials {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    border-left: 4px solid var(--secondary-color);
+    color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-card {
+        flex-direction: column;
+    }
+
+    .login-left,
+    .login-right {
+        padding: 40px 30px;
+    }
+
+    .brand-logo {
+        font-size: 2rem;
+        text-align: center;
+    }
+}

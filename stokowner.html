@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Owner - TokoMitra</title>
+  <!-- Load Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Load Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <!-- css animation -->
+   <link rel="stylesheet" href="animation/dashboardowner.css">
+   <link rel="stylesheet" href="style/daftarbarang.css">
+  
+
+
+  <style>
+    /* ========== VARIABEL WARNA ========== */
+    :root {
+      --nav-bg: rgba(15, 34, 81, 0.962);
+      --primary-text: #f1efec;
+      --accent: #ffcc00;
+      --card-bg: rgba(33, 34, 34, 0.286);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --dark-overlay: rgba(15, 15, 30, 0.5);
+    }
+
+    /* === TAMPILAN UTAMA === */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--primary-text);
+      background: linear-gradient(135deg, #0f1a2e, #1e3a5f);
+      min-height: 100vh;
+    }
+
+    /* === EFEK GLASSMORPHISM === */
+    .glass-card {
+      background-color: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      color: var(--primary-text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+ 
+
+/* Membatasi tinggi div table-responsive supaya ada scroll */
+.table-responsive {
+  max-height: 400px; /* Kamu bisa atur tinggi sesuai kebutuhan */
+  overflow-y: auto;  /* Aktifkan scroll vertikal */
+}
+
+
+/* tabel style */
+
+   
+
+    /* Animasi fade */
+    .animate-fade {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container tabel dengan tinggi tetap dan scroll */
+    .table-responsive {
+      max-height: 500px; /* Tinggi untuk menampung ~10 baris */
+      overflow-y: auto;
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    /* Gaya scrollbar */
+    .table-responsive::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+
+    /* Gaya header tabel yang sticky */
+    .custom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .custom-table thead th {
+      background-color: rgba(15, 34, 81, 0.962);
+      color: #ffcc00 ;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+      padding: 12px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* Gaya body tabel */
+    .custom-table tbody td {
+      padding: 12px 15px;
+      vertical-align: middle;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      font-size: 0.9rem;
+    }
+
+    /* Efek hover pada baris */
+    .custom-table tbody tr:hover {
+      background-color: rgba(74, 111, 165, 0.05);
+    }
+
+    /* Gaya untuk nomor urut */
+    .custom-table tbody td:first-child {
+      color: #6c757d;
+      font-weight: 500;
+    }
+
+    /* Gaya untuk kolom harga */
+    .custom-table tbody td:nth-child(5) {
+      font-weight: 600;
+      color: #2a8a3b;
+    }
+
+    /* Gaya untuk badge */
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+      vertical-align: baseline;
+    }
+
+    .badge-display {
+      background-color: rgba(42, 138, 59, 0.1);
+      color: #2a8a3b;
+    }
+
+    .badge-gudang {
+      background-color: rgba(13, 110, 253, 0.1);
+      color: #0d6efd;
+    }
+
+    .badge-low {
+      background-color: rgba(220, 53, 69, 0.1);
+      color: #dc3545;
+    }
+
+    /* Gaya untuk tombol aksi */
+    .btn-sm {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      border-radius: 0.25rem;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-warning {
+      color: #ffc107;
+      border-color: #ffc107;
+    }
+
+    .btn-outline-warning:hover {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    .btn-outline-info {
+      color: #0dcaf0;
+      border-color: #0dcaf0;
+    }
+
+    .btn-outline-info:hover {
+      background-color: #0dcaf0;
+      color: #fff;
+    }
+
+    .btn-outline-primary {
+      color: #0d6efd;
+      border-color: #0d6efd;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #0d6efd;
+      color: #fff;
+    }
+
+    /* Gaya tambahan untuk judul */
+    h5 {
+      color: #343a40;
+      font-weight: 600;
+    }
+
+ 
+
+    
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg custom-navbar navbar-dark px-4 py-3">
+      <div class="container-fluid">
+
+        <!-- Nama Toko -->
+        <a class="navbar-brand fw-bold me-5 text-white brand" href="#">
+          <i class="bi bi-shop-window me-1"></i> TokoMitra
+        </a>
+
+        <!-- Tombol toggle untuk tampilan mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Isi utama navbar -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+          <!-- Menu utama di tengah -->
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+
+            <!-- Dashboard -->
+            <li class="nav-item">
+              <a class="nav-link text-white " href="dashboardowner.html">
+                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+              </a>
+            </li>
+
+            <!-- Daftar Barang -->
+            <li class="nav-item">
+              <a class="nav-link text-white " href="daftarbarangowner.html">
+                <i class="bi bi-box me-1"></i> Daftar Barang
+              </a>
+            </li>
+
+             <!-- Manajemen stok -->
+            <li class="nav-item">
+              <a class="nav-link text-white active" href="stokowner.html">
+                <i class="bi-sliders me-1"></i> Manajemen Stok
+              </a>
+            </li>
+
+            <!-- Manajemen karyawan -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="karyawan.html">
+                <i class="bi-people me-1"></i> Karyawan
+              </a>
+            </li>
+
+            <!-- Penjualan -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="penggajian.html">
+                <i class=" bi-cash-coin me-1"></i> Penggajian
+              </a>
+            </li>
+
+            <!-- Laporan -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="laporanowner.html">
+                <i class="bi bi-clipboard-data"></i> Laporan
+              </a>
+            </li>
+
+            <!-- Riwayat -->
+            <li class="nav-item">
+              <a class="nav-link text-white" href="riwayatowner.html">
+                <i class="bi bi-clock-history me-1"></i> Riwayat
+              </a>
+            </li>
+          </ul>
+
+          <!-- Notifikasi dan Profil -->
+          <div class="d-flex align-items-center gap-2 order-2 order-md-3 ms-md-auto">
+
+            <!-- Notifikasi -->
+            <div class="dropdown">
+              <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="bi bi-bell-fill"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  3
+                  <span class="visually-hidden">notifikasi baru</span>
+                </span>
+              </button>
+
+              <ul class="dropdown-menu dropdown-menu-end mt-2 shadow notif-dropdown-custom">
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-order"><i class="bi bi-bag-check-fill"></i></span>
+                    Ada pesanan baru
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-warning"><i class="bi bi-exclamation-triangle-fill"></i></span>
+                    Stok hampir habis
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                    <span class="notif-icon notif-success"><i class="bi bi-cash-coin"></i></span>
+                    Transaksi berhasil
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Dropdown Profil -->
+            <div class="dropdown">
+              <a class="btn btn-outline-light dropdown-toggle d-flex align-items-center" href="#" role="button"
+                id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle me-1"></i>
+                <span class="d-none d-md-inline">Owner</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end mt-2 shadow profile-dropdown-custom"
+                aria-labelledby="profileDropdown">
+                <li><a class="dropdown-item" href="profileowner.html"><i class="bi bi-person me-1"></i> Profil</a></li>
+               
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-right me-1"></i> Keluar</a>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </nav>
+
+  <!-- Main Content -->
+  <div class="container py-4">
+    <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 animate-fade">
+        <h2 style="color: white;"><i class="bi bi-sliders me-2 text-white"></i>Manajemen Stok</h2>
+      </div>
+
+      <!-- Notifikasi Stok Rendah -->
+      <div class="stock-alert animate-fade">
+        <div id="lowStockAlert" class="alert alert-warning alert-dismissible fade show d-none glass-card" role="alert">
+          <h5><i class="bi bi-exclamation-triangle-fill me-2"></i>Stok Display Rendah!</h5>
+          <div id="lowStockItems"></div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      </div>
+
+      <!-- Statistik -->
+      <div class="row animate-fade">
+        <div class="col-md-4 mb-3">
+          <div class="glass-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="mb-1">Total Produk</h6>
+                <h3 class="text-primary mb-0" id="totalProduk">15</h3>
+                <small class="text-success">5 kategori berbeda</small>
+              </div>
+              <div class="bg-primary rounded p-2">
+                <i class="bi bi-box-seam text-white"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+         <div class="col-md-4 mb-3">
+          <div class="glass-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="mb-1">Total Display</h6>
+                <h3 class="text-warning mb-0" id="totaldis">5</h3>
+                <small class="text-success"> perlu restock</small>
+              </div>
+              <div class="bg-warning rounded p-2">
+                <i class="bi bi-exclamation-triangle text-white"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="glass-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="mb-1">Stok Rendah Gudang</h6>
+                <h3 class="text-danger mb-0" id="stokRendahGudang">3</h3>
+                <small class="text-success">perlu pesan supplier</small>
+              </div>
+              <div class="bg-danger rounded p-2">
+                <i class="bi bi-box-seam text-white"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter dan Pencarian -->
+      <div class="row mb-4 animate-fade">
+        <div class="col-md-6 mb-3">
+          <div class="glass-card p-3">
+            <h5 class="mb-3 text-warning"><i class="bi bi-funnel me-2 text-warning"></i>Filter Stok</h5>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-sm btn-outline-light active filter-btn" data-filter="all">Semua</button>
+              
+              <button class="btn btn-sm btn-outline-light filter-btn" data-filter="low">Stok Rendah</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="glass-card p-3">
+            <h5 class="mb-3 text-warning"><i class="bi bi-search me-2"></i>Cari Produk</h5>
+            <div class="input-group">
+              <input type="text" class="form-control bg-white text-dark border-secondary" placeholder="Nama produk atau SKU..." id="searchInput">
+              <button class="btn btn-primary" type="button" id="searchButton">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Produk -->
+      <div class="glass-card p-3 mb-4 animate-fade">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0 text-white"><i class="bi bi-boxes me-2"></i>Daftar Produk</h5>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tambahProdukModal">
+            <i class="bi bi-plus-circle me-1"></i>Tambah Produk
+          </button>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table custom-table table-hover mb-0" id="produkTable">
+            <thead>
+              <tr>
+                <th width="50">#</th>
+                <th>Nama Produk</th>
+                <th width="120">SKU</th>
+                <th width="100">Kategori</th>
+                <th width="100">Harga</th>
+                <th width="100">Display</th>
+                <th width="100">Gudang</th>
+                <th width="120">Status</th>
+                <th width="150">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Data produk akan diisi oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="scroll-indicator text-white">Scroll kebawah untuk melihat data produk lainnya</div>
+      </div>
+    </div>
+   
+
+   
+       
+ </div>
+
+
+  <!-- Footer -->
+  <footer class="text-center py-3 text-white small">
+    © 2025 TokoMitra. All rights reserved.
+    <a href="#" class="text-decoration-none text-warning ms-2">Kebijakan Privasi</a> |
+    <a href="#" class="text-decoration-none text-success">Syarat & Ketentuan</a>
+  </footer>
+
+   <!-- Modal Tambah Produk -->
+    <div class="modal fade" id="tambahProdukModal" tabindex="-1" aria-labelledby="tambahProdukModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-white"><i class="bi bi-plus-circle me-2"></i>Tambah Produk Baru</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="produkForm">
+              <div class="mb-3">
+                <label for="namaProduk" class="form-label">Nama Produk</label>
+                <input type="text" class="form-control bg-dark text-white border-secondary" id="namaProduk" required>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="skuProduk" class="form-label">SKU</label>
+                  <input type="text" class="form-control bg-dark text-white border-secondary" id="skuProduk" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="kategoriProduk" class="form-label">Kategori</label>
+                  <select class="form-select bg-dark text-white border-secondary" id="kategoriProduk" required>
+                    <option value="">Pilih kategori</option>
+                    <option value="Minyak Goreng">Minyak Goreng</option>
+                    <option value="Susu Kental">Susu Kental</option>
+                    <option value="Air Mineral">Air Mineral</option>
+                    <option value="Isotonik">Isotonik</option>
+                    <option value="Snack">Snack</option>
+                    <option value="Beras">Beras</option>
+                    <option value="Bumbu">Bumbu</option>
+                    <option value="Sabun">Sabun</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="hargaProduk" class="form-label">Harga (Rp)</label>
+                  <input type="number" class="form-control bg-dark text-white border-secondary" id="hargaProduk" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="stokGudang" class="form-label">Stok Awal Gudang</label>
+                  <input type="number" class="form-control bg-dark text-white border-secondary" id="stokGudang" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="supplierProduk" class="form-label">Supplier</label>
+                <select class="form-select bg-dark text-white border-secondary" id="supplierProduk" required>
+                  <option value="">Pilih Supplier</option>
+                  <option value="indofood">Indofood</option>
+                  <option value="wings">Wings</option>
+                  <option value="unilever">Unilever</option>
+                  <option value="heinz">Heinz ABC</option>
+                  <option value="nestle">Nestlé</option>
+                  <option value="frisian">Frisian Flag</option>
+                </select>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" id="simpanProduk">Simpan Produk</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Edit Produk -->
+    <div class="modal fade" id="editProdukModal" tabindex="-1" aria-labelledby="editProdukModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-white"><i class="bi bi-pencil-square me-2"></i>Edit Produk</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editProdukForm">
+              <input type="hidden" id="editProdukId">
+              <div class="mb-3">
+                <label for="editNamaProduk" class="form-label">Nama Produk</label>
+                <input type="text" class="form-control bg-dark text-white border-secondary" id="editNamaProduk" required>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="editSkuProduk" class="form-label">SKU</label>
+                  <input type="text" class="form-control bg-dark text-white border-secondary" id="editSkuProduk" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="editKategoriProduk" class="form-label">Kategori</label>
+                  <select class="form-select bg-dark text-white border-secondary" id="editKategoriProduk" required>
+                    <option value="Minyak Goreng">Minyak Goreng</option>
+                    <option value="Susu Kental">Susu Kental</option>
+                    <option value="Air Mineral">Air Mineral</option>
+                    <option value="Isotonik">Isotonik</option>
+                    <option value="Snack">Snack</option>
+                    <option value="Beras">Beras</option>
+                    <option value="Bumbu">Bumbu</option>
+                    <option value="Sabun">Sabun</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="editHargaProduk" class="form-label">Harga (Rp)</label>
+                  <input type="number" class="form-control bg-dark text-white border-secondary" id="editHargaProduk" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="editDisplayMax" class="form-label">Kapasitas Display</label>
+                  <input type="number" class="form-control bg-dark text-white border-secondary" id="editDisplayMax" required>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" id="simpanEditProduk">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Restock Display -->
+    <div class="modal fade" id="restockModal" tabindex="-1" aria-labelledby="restockModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-white"><i class="bi bi-box-arrow-in-down me-2"></i>Restock Display</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="restockForm">
+              <input type="hidden" id="restockProdukId">
+              <div class="mb-3">
+                <label class="form-label">Produk</label>
+                <input type="text" class="form-control bg-dark text-white border-secondary" id="restockNamaProduk" readonly>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Stok Display Saat Ini</label>
+                  <input type="number" class="form-control bg-dark text-white border-secondary" id="restockDisplayCurrent" readonly>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Stok Gudang Saat Ini</label>
+                  <input type="number" class="form-control bg-dark text-white border-secondary" id="restockGudangCurrent" readonly>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="restockQty" class="form-label">Jumlah Restock</label>
+                <input type="number" class="form-control bg-dark text-white border-secondary" id="restockQty" required>
+                <small class="text-muted">Maksimal: <span id="restockMaxQty"></span></small>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" id="confirmRestock">Konfirmasi Restock</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Pesan ke Supplier -->
+    <div class="modal fade" id="orderSupplierModal" tabindex="-1" aria-labelledby="orderSupplierModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title text-white"><i class="bi bi-truck me-2"></i>Pesan ke Supplier</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="orderSupplierForm">
+              <input type="hidden" id="orderProdukId">
+              <div class="mb-3">
+                <label class="form-label">Produk</label>
+                <input type="text" class="form-control bg-dark text-white border-secondary" id="orderNamaProduk" readonly>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Supplier</label>
+                  <input type="text" class="form-control bg-dark text-white border-secondary" id="orderSupplier" readonly>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Stok Gudang Saat Ini</label>
+                  <input type="number" class="form-control bg-dark text-white border-secondary" id="orderCurrentStock" readonly>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="orderQty" class="form-label">Jumlah Pesanan</label>
+                <input type="number" class="form-control bg-dark text-white border-secondary" id="orderQty" required>
+              </div>
+              <div class="mb-3">
+                <label for="orderNotes" class="form-label">Catatan untuk Supplier</label>
+                <textarea class="form-control bg-dark text-white border-secondary" id="orderNotes" rows="3"></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-secondary">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" id="confirmOrder">Kirim Pesanan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Load Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script/stok.js"></script>
+
+  
+
+   
+
+
+ 
+</body>
+
+</html>

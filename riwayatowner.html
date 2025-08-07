@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat - TokoMitra</title>
+    <!-- Load Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Load Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style/daftarbarang.css">
+    <style>
+        /* ========== VARIABEL WARNA ========== */
+        :root {
+          --nav-bg: rgba(15, 34, 81, 0.962);     /* Warna navbar */
+          --primary-text: #f1efec;               /* Warna teks utama */
+          --accent: #ffcc00;                     /* Warna aksen (kuning keemasan) */
+          --card-bg: rgba(33, 34, 34, 0.286);    /* Warna background card */
+          --card-border: rgba(255, 255, 255, 0.12); /* Warna border card */
+          --dark-overlay: rgba(15, 15, 30, 0.5); /* Warna overlay gelap */
+        }
+
+        /* === TAMPILAN UTAMA === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-text);
+            background: linear-gradient(135deg, #0f1a2e, #1e3a5f); /* Gradien background */
+            min-height: 100vh;
+        }
+
+        /* === EFEK GLASSMORPHISM === */
+        .glass-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: var(--primary-text);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* === NAVBAR === */
+        .custom-navbar {
+            background-color: var(--nav-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === TABEL RIWAYAT === */
+        .history-table {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        /* === STATUS RIWAYAT === */
+        .status-success {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-warning {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-danger {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* === INPUT GROUP CUSTOM === */
+        .input-group-custom .input-group-text {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--primary-text);
+        }
+        
+        /* Cursor pointer for clickable rows */
+        .clickable-row {
+            cursor: pointer;
+        }
+        .clickable-row:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar navbar-expand-lg custom-navbar navbar-dark px-4 py-3">
+    <div class="container-fluid">
+
+      <!-- Nama Toko -->
+      <a class="navbar-brand fw-bold me-5 text-white brand" href="kelompok.html">
+        <i class="bi bi-shop-window me-1"></i> TokoMitra
+      </a>
+
+      <!-- Tombol toggle untuk tampilan mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Isi utama navbar -->
+      <div class="collapse navbar-collapse" id="mainNavbar">
+
+        <!-- Menu utama di tengah -->
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2">
+
+          <!-- Dashboard -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="dashboardowner.html">
+              <i class="bi bi-speedometer2 me-1"></i> Dashboard
+            </a>
+          </li>
+
+          <!-- Daftar Barang -->
+          <li class="nav-item">
+            <a class="nav-link text-white " href="daftarbarangowner.html">
+              <i class="bi bi-box me-1"></i> Daftar Barang
+            </a>
+          </li>
+
+          <!-- Manajemen stok -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="stokowner.html">
+              <i class="bi-sliders me-1"></i> Manajemen Stok
+            </a>
+          </li>
+
+          <!-- Manajemen karyawan -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="karyawan.html">
+              <i class="bi-people me-1"></i> Karyawan
+            </a>
+          </li>
+
+          <!-- Penjualan -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="penggajian.html">
+              <i class=" bi-cash-coin me-1"></i> Penggajian
+            </a>
+          </li>
+
+          <!-- Laporan -->
+          <li class="nav-item">
+            <a class="nav-link text-white" href="laporanowner.html">
+              <i class="bi bi-clipboard-data"></i> Laporan
+            </a>
+          </li>
+
+          <!-- Riwayat -->
+          <li class="nav-item">
+            <a class="nav-link text-white active" href="riwayatowner.html">
+              <i class="bi bi-clock-history me-1"></i> Riwayat
+            </a>
+          </li>
+        </ul>
+
+        <!-- Notifikasi dan Profil -->
+        <div class="d-flex align-items-center gap-2 order-2 order-md-3 ms-md-auto">
+
+          <!-- Notifikasi -->
+          <div class="dropdown">
+            <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="bi bi-bell-fill"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                3
+                <span class="visually-hidden">notifikasi baru</span>
+              </span>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end mt-2 shadow notif-dropdown-custom">
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                  <span class="notif-icon notif-order"><i class="bi bi-bag-check-fill"></i></span>
+                  Ada pesanan baru
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                  <span class="notif-icon notif-warning"><i class="bi bi-exclamation-triangle-fill"></i></span>
+                  Stok hampir habis
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 text-white" href="#">
+                  <span class="notif-icon notif-success"><i class="bi bi-cash-coin"></i></span>
+                  Transaksi berhasil
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dropdown Profil -->
+          <div class="dropdown">
+            <a class="btn btn-outline-light dropdown-toggle d-flex align-items-center" href="#" role="button"
+              id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle me-1"></i>
+              <span class="d-none d-md-inline">Owner</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end mt-2 shadow profile-dropdown-custom"
+              aria-labelledby="profileDropdown">
+              <li><a class="dropdown-item" href="profileowner.html"><i class="bi bi-person me-1"></i> Profil</a></li>
+
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-danger" href="index.html"><i class="bi bi-box-arrow-right me-1"></i>
+                  Keluar</a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <!-- Header dan Filter -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-white"><i class="bi bi-clock-history me-2"></i>Riwayat Aktivitas</h2>
+            
+            <div class="d-flex gap-2">
+                <!-- Filter Tanggal -->
+                <div class="input-group" style="width: 250px;">
+                    <span class="input-group-text input-group-custom"><i class="bi bi-calendar"></i></span>
+                    <input type="date" class="form-control bg-dark text-white" value="2024-06-15">
+                </div>
+                
+                <!-- Filter Jenis Aktivitas -->
+                <div class="dropdown">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="activityFilter" data-bs-toggle="dropdown">
+                        <i class="bi bi-funnel me-1"></i> Semua Aktivitas
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><h6 class="dropdown-header">Filter Jenis</h6></li>
+                        <li><a class="dropdown-item" href="#">Semua Aktivitas</a></li>
+                        <li><a class="dropdown-item" href="#">Transaksi</a></li>
+                        <li><a class="dropdown-item" href="#">Penggajian</a></li>
+                        <li><a class="dropdown-item" href="#">Manajemen Stok</a></li>
+                        <li><a class="dropdown-item" href="#">Manajemen Karyawan</a></li>
+                    </ul>
+                </div>
+                
+               
+               
+            </div>
+        </div>
+        
+        <!-- Ringkasan Aktivitas -->
+        <div class="row mb-4">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white mb-1">Total Aktivitas</h6>
+                            <h3 class="text-warning mb-0">142</h3>
+                        </div>
+                        <i class="bi bi-activity text-warning" style="font-size: 1.75rem;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white mb-1">Transaksi</h6>
+                            <h3 class="text-warning mb-0">85</h3>
+                        </div>
+                        <i class="bi bi-cash-coin text-warning" style="font-size: 1.75rem;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white mb-1">Penggajian</h6>
+                            <h3 class="text-warning mb-0">12</h3>
+                        </div>
+                        <i class="bi bi-wallet2 text-warning" style="font-size: 1.75rem;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-6 mb-3">
+                <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white mb-1">Perubahan Stok</h6>
+                            <h3 class="text-warning mb-0">45</h3>
+                        </div>
+                        <i class="bi bi-box-seam text-warning" style="font-size: 1.75rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Daftar Riwayat -->
+        <div class="glass-card p-3 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0"><i class="bi bi-list-check me-2"></i>Daftar Riwayat Aktivitas</h5>
+                <div class="d-flex gap-2">
+                    <div class="input-group" style="width: 250px;">
+                        <input type="text" class="form-control bg-dark text-white" placeholder="Cari riwayat...">
+                        <button class="btn btn-outline-light" type="button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="history-table">
+                <table class="table table-dark table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Aktivitas</th>
+                            <th>Jenis</th>
+                            <th>Pelaku</th>
+                            <th>Detail</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Baris 1 - Transaksi -->
+                        <tr class="clickable-row" data-bs-toggle="modal" data-bs-target="#activityDetailModal" data-activity-id="ACT-2024-0156" data-activity-type="Transaksi">
+                            <td>15 Jun 2024, 14:30</td>
+                            <td>Transaksi #TRX-2024-156</td>
+                            <td><i class="bi bi-cash-coin me-1"></i> Penjualan</td>
+                            <td>Risky</td>
+                            <td>Total: Rp425.000 (5 items)</td>
+                            <td><span class="status-success">Berhasil</span></td>
+                        </tr>
+                        
+                        <!-- Baris 2 - Penggajian -->
+                        <tr class="clickable-row" data-bs-toggle="modal" data-bs-target="#activityDetailModal" data-activity-id="ACT-2024-0155" data-activity-type="Penggajian">
+                            <td>15 Jun 2024, 10:15</td>
+                            <td>Pembayaran Gaji</td>
+                            <td><i class="bi bi-wallet2 me-1"></i> Penggajian</td>
+                            <td>System</td>
+                            <td>Risky : Rp5.000.000</td>
+                            <td><span class="status-success">Berhasil</span></td>
+                        </tr>
+                        
+                        <!-- Baris 3 - Perubahan Stok -->
+                        <tr class="clickable-row" data-bs-toggle="modal" data-bs-target="#activityDetailModal" data-activity-id="ACT-2024-0154" data-activity-type="Stok">
+                            <td>14 Jun 2024, 16:45</td>
+                            <td>Update Stok Produk</td>
+                            <td><i class="bi bi-box-seam me-1"></i> Stok</td>
+                            <td>Aprill</td>
+                            <td>Kopi Arabica: 78 → 65</td>
+                            <td><span class="status-success">Berhasil</span></td>
+                        </tr>
+                        
+                        <!-- Baris 4 - Transaksi Gagal -->
+                        <tr class="clickable-row" data-bs-toggle="modal" data-bs-target="#activityDetailModal" data-activity-id="ACT-2024-0153" data-activity-type="Transaksi">
+                            <td>14 Jun 2024, 11:20</td>
+                            <td>Transaksi #TRX-2024-155</td>
+                            <td><i class="bi bi-cash-coin me-1"></i> Penjualan</td>
+                            <td>Nia</td>
+                            <td>Total: Rp350.000 (3 items)</td>
+                            <td><span class="status-danger">Dibatalkan</span></td>
+                        </tr>
+                        
+                        <!-- Baris 5 - Penambahan Karyawan -->
+                        <tr class="clickable-row" data-bs-toggle="modal" data-bs-target="#activityDetailModal" data-activity-id="ACT-2024-0152" data-activity-type="Karyawan">
+                            <td>13 Jun 2024, 09:00</td>
+                            <td>Tambah Karyawan</td>
+                            <td><i class="bi bi-person-plus me-1"></i> Karyawan</td>
+                            <td>Owner</td>
+                            <td>Dila (Pramuniaga)</td>
+                            <td><span class="status-success">Berhasil</span></td>
+                        </tr>
+                        
+                        <!-- Baris 6 - Update Produk -->
+                        <tr class="clickable-row" data-bs-toggle="modal" data-bs-target="#activityDetailModal" data-activity-id="ACT-2024-0151" data-activity-type="Produk">
+                            <td>12 Jun 2024, 15:30</td>
+                            <td>Update Data Produk</td>
+                            <td><i class="bi bi-tag me-1"></i> Produk</td>
+                            <td>Ani</td>
+                            <td>Teh Hijau Premium (Harga Rp25.000 → Rp28.000)</td>
+                            <td><span class="status-warning">Perlu Konfirmasi</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            <nav class="mt-3">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link bg-dark text-white" href="#" tabindex="-1">Sebelumnya</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link bg-warning border-warning text-dark" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link bg-dark text-white" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link bg-dark text-white" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link bg-dark text-white" href="#">Selanjutnya</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Modal Detail Aktivitas -->
+    <div class="modal fade" id="activityDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title"><i class="bi bi-info-circle me-2"></i>Detail Aktivitas</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBodyContent">
+                    <!-- Content will be dynamically inserted here -->
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 text-white small">
+      © 2025 TokoMitra. All rights reserved. 
+      <a href="#" class="text-decoration-none text-warning ms-2">Kebijakan Privasi</a> | 
+      <a href="#" class="text-decoration-none text-success">Syarat & Ketentuan</a>
+    </footer>
+
+    <!-- Load Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Data for all history records
+        const activityDetails = {
+            "ACT-2024-0156": {
+                title: "Transaksi #TRX-2024-156",
+                type: "Transaksi Penjualan",
+                time: "15 Juni 2024, 14:30 WIB",
+                actor: "Riski (Admin)",
+                status: "success",
+                location: "Toko Utama",
+                details: {
+                    type: "transaction",
+                    items: [
+                        { product: "Kopi Arabica 250gr", price: "Rp25.000", qty: 2, subtotal: "Rp50.000" },
+                        { product: "Teh Hijau Premium", price: "Rp20.000", qty: 1, subtotal: "Rp20.000" },
+                        { product: "Susu Almond", price: "Rp15.000", qty: 2, subtotal: "Rp30.000" }
+                    ],
+                    total: "Rp425.000",
+                    notes: [
+                        "Transaksi berhasil diproses menggunakan metode pembayaran tunai.",
+                        "Stok produk telah diperbarui secara otomatis.",
+                        "Nota transaksi telah dicetak (NOTA-2024-0156)."
+                    ]
+                }
+            },
+            "ACT-2024-0155": {
+                title: "Pembayaran Gaji Karyawan",
+                type: "Penggajian",
+                time: "15 Juni 2024, 10:15 WIB",
+                actor: "System",
+                status: "success",
+                location: "Sistem Otomatis",
+                details: {
+                    type: "salary",
+                    employee: "Risky",
+                    position: "Admin Toko",
+                    salary: "Rp5.000.000",
+                    period: "1-15 Juni 2024",
+                    notes: [
+                        "Pembayaran gaji periode 1-15 Juni 2024.",
+                        "Transfer dilakukan ke rekening BCA 1234567890.",
+                        "Slip gaji telah dikirim ke email karyawan."
+                    ]
+                }
+            },
+            "ACT-2024-0154": {
+                title: "Update Stok Produk",
+                type: "Manajemen Stok",
+                time: "14 Juni 2024, 16:45 WIB",
+                actor: "Aprill",
+                status: "success",
+                location: "Gudang Utama",
+                details: {
+                    type: "stock",
+                    product: "Kopi Arabica 250gr",
+                    before: 78,
+                    after: 65,
+                    reason: "Penjualan",
+                    notes: [
+                        "Stok diperbarui setelah penjualan hari ini.",
+                        "Stok aman, masih di atas level minimum (50).",
+                        "Pengingat: perlu restok dalam 2 minggu."
+                    ]
+                }
+            },
+            "ACT-2024-0153": {
+                title: "Transaksi #TRX-2024-155",
+                type: "Transaksi Penjualan",
+                time: "14 Juni 2024, 11:20 WIB",
+                actor: "Nia",
+                status: "danger",
+                location: "Toko Utama",
+                details: {
+                    type: "transaction",
+                    items: [
+                        { product: "Kopi Robusta 500gr", price: "Rp45.000", qty: 1, subtotal: "Rp45.000" },
+                        { product: "Teh Hitam", price: "Rp18.000", qty: 2, subtotal: "Rp36.000" }
+                    ],
+                    total: "Rp350.000",
+                    notes: [
+                        "Transaksi dibatalkan oleh pelanggan.",
+                        "Alasan: perubahan rencana pembelian.",
+                        "Stok tidak dikurangi karena transaksi dibatalkan."
+                    ]
+                }
+            },
+            "ACT-2024-0152": {
+                title: "Penambahan Karyawan Baru",
+                type: "Manajemen Karyawan",
+                time: "13 Juni 2024, 09:00 WIB",
+                actor: "Owner",
+                status: "success",
+                location: "Sistem HRD",
+                details: {
+                    type: "employee",
+                    name: "Dila",
+                    position: "Pramuniaga",
+                    startDate: "13 Juni 2024",
+                    salary: "Rp4.500.000",
+                    notes: [
+                        "Karyawan baru untuk shift sore.",
+                        "Akun sistem telah dibuat.",
+                        "Pelatihan akan dilakukan selama 3 hari."
+                    ]
+                }
+            },
+            "ACT-2024-0151": {
+                title: "Update Data Produk",
+                type: "Manajemen Produk",
+                time: "12 Juni 2024, 15:30 WIB",
+                actor: "Ani",
+                status: "warning",
+                location: "Database Produk",
+                details: {
+                    type: "product",
+                    product: "Teh Hijau Premium",
+                    changes: [
+                        { field: "Harga", before: "Rp25.000", after: "Rp28.000" },
+                        { field: "Deskripsi", before: "Teh hijau kualitas standar", after: "Teh hijau kualitas premium dengan daun pilihan" }
+                    ],
+                    reason: "Kenaikan harga supplier",
+                    notes: [
+                        "Perubahan harga perlu konfirmasi owner.",
+                        "Perubahan deskripsi sudah disetujui.",
+                        "Harga lama masih berlaku sampai stok saat ini habis."
+                    ]
+                }
+            }
+        };
+
+        // Function to show activity details in modal
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('activityDetailModal');
+            
+            modal.addEventListener('show.bs.modal', function(event) {
+                const button = event.relatedTarget; // Button that triggered the modal
+                const activityId = button.getAttribute('data-activity-id');
+                const activityType = button.getAttribute('data-activity-type');
+                
+                const activity = activityDetails[activityId];
+                const modalBody = document.getElementById('modalBodyContent');
+                
+                // Generate HTML based on activity type
+                let html = `
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><strong>ID Aktivitas:</strong> ${activityId}</p>
+                            <p><strong>Waktu:</strong> ${activity.time}</p>
+                            <p><strong>Jenis:</strong> ${activity.type}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Pelaku:</strong> ${activity.actor}</p>
+                            <p><strong>Status:</strong> <span class="status-${activity.status}">${
+                                activity.status === 'success' ? 'Berhasil' : 
+                                activity.status === 'warning' ? 'Perlu Konfirmasi' : 'Dibatalkan'
+                            }</span></p>
+                            <p><strong>Lokasi:</strong> ${activity.location}</p>
+                        </div>
+                    </div>
+                    <hr>
+                `;
+                
+                // Add specific content based on activity type
+                if (activity.details.type === 'transaction') {
+                    html += `
+                        <h6 class="mb-3">Detail Transaksi:</h6>
+                        <table class="table table-dark table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th>Harga</th>
+                                    <th>Qty</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    activity.details.items.forEach(item => {
+                        html += `
+                            <tr>
+                                <td>${item.product}</td>
+                                <td>${item.price}</td>
+                                <td>${item.qty}</td>
+                                <td>${item.subtotal}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += `
+                                <tr>
+                                    <td colspan="3" class="text-end fw-bold">Total</td>
+                                    <td class="fw-bold">${activity.details.total}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `;
+                } 
+                else if (activity.details.type === 'salary') {
+                    html += `
+                        <h6 class="mb-3">Detail Penggajian:</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Nama Karyawan:</strong> ${activity.details.employee}</p>
+                                <p><strong>Posisi:</strong> ${activity.details.position}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Jumlah Gaji:</strong> ${activity.details.salary}</p>
+                                <p><strong>Periode:</strong> ${activity.details.period}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                else if (activity.details.type === 'stock') {
+                    html += `
+                        <h6 class="mb-3">Detail Perubahan Stok:</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Produk:</strong> ${activity.details.product}</p>
+                                <p><strong>Stok Sebelumnya:</strong> ${activity.details.before}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Stok Sekarang:</strong> ${activity.details.after}</p>
+                                <p><strong>Alasan:</strong> ${activity.details.reason}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                else if (activity.details.type === 'employee') {
+                    html += `
+                        <h6 class="mb-3">Detail Karyawan:</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Nama:</strong> ${activity.details.name}</p>
+                                <p><strong>Posisi:</strong> ${activity.details.position}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Gaji:</strong> ${activity.details.salary}</p>
+                                <p><strong>Tanggal Mulai:</strong> ${activity.details.startDate}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                else if (activity.details.type === 'product') {
+                    html += `
+                        <h6 class="mb-3">Detail Perubahan Produk:</h6>
+                        <p><strong>Produk:</strong> ${activity.details.product}</p>
+                        <p><strong>Alasan Perubahan:</strong> ${activity.details.reason}</p>
+                        
+                        <table class="table table-dark table-sm mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Sebelum</th>
+                                    <th>Sesudah</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    activity.details.changes.forEach(change => {
+                        html += `
+                            <tr>
+                                <td>${change.field}</td>
+                                <td>${change.before}</td>
+                                <td>${change.after}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += `
+                            </tbody>
+                        </table>
+                    `;
+                }
+                
+                // Add system notes
+                html += `
+                    <div class="mt-3">
+                        <h6>Catatan Sistem:</h6>
+                        <div class="glass-card p-3 small">
+                `;
+                
+                activity.details.notes.forEach(note => {
+                    html += `<p class="mb-1">${note}</p>`;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+                
+                modalBody.innerHTML = html;
+            });
+            
+            // Add clickable row functionality
+            const rows = document.querySelectorAll('.clickable-row');
+            rows.forEach(row => {
+                row.addEventListener('click', function() {
+                    const activityId = this.getAttribute('data-activity-id');
+                    const activityType = this.getAttribute('data-activity-type');
+                    
+                    // You can add additional logic here if needed
+                });
+            });
+        });
+    </script>
+</body>
+</html>

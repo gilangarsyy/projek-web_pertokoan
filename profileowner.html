@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pegawai - TokoMitra</title>
+    <!-- Load Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Load Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+     <!-- Load Animations CSS -->
+    <link rel="stylesheet" href="style/profile.css">
+
+    <style>
+        /* ========== VARIABEL WARNA ========== */
+        :root {
+          --nav-bg: rgba(15, 34, 81, 0.962);
+          --primary-text: #f1efec;
+          --accent: #ffcc00;
+          --card-bg: rgba(33, 34, 34, 0.286);
+          --card-border: rgba(255, 255, 255, 0.12);
+          --dark-overlay: rgba(15, 15, 30, 0.5);
+        }
+
+        /* === TAMPILAN UTAMA === */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-text);
+            background: linear-gradient(135deg, #0f1a2e, #1e3a5f);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === EFEK GLASSMORPHISM === */
+        .glass-card {
+          background-color: var(--card-bg);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid var(--card-border);
+          border-radius: 16px;
+          color: var(--primary-text);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* === NAVBAR === */
+        .custom-navbar {
+          background-color: var(--nav-bg);
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === MAIN CONTAINER === */
+        .main-container {
+            padding: 2rem 0;
+            flex: 1;
+        }
+
+        /* === PROFILE CARD === */
+        .profile-card {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        /* === PROFILE HEADER === */
+        .profile-header {
+            background: linear-gradient(135deg, rgba(15, 34, 81, 0.8), rgba(30, 58, 95, 0.8));
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* === PROFILE IMAGE === */
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* === EMPLOYEE BADGE === */
+        .employee-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--accent);
+            color: #1e3a5f;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        /* === STATS CARD === */
+        .stats-card {
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* === STATS ITEM === */
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* === TAB NAVIGATION === */
+        .profile-tab .nav-link {
+            color: var(--primary-text);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px 8px 0 0;
+            background: transparent;
+        }
+
+        .profile-tab .nav-link.active {
+            background-color: rgba(255, 204, 0, 0.2);
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        /* === TAB CONTENT === */
+        .tab-content {
+            padding: 1.5rem;
+        }
+
+        /* === INFO ITEM === */
+        .info-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* === ATTENDANCE STATUS === */
+        .attendance-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-present {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+        .status-absent {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        /* === BUTTON STYLES === */
+        .btn-edit {
+            background-color: var(--accent);
+            color: #1e3a5f;
+            font-weight: 600;
+        }
+        .btn-edit:hover {
+            background-color: #e6b800;
+        }
+    </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg custom-navbar navbar-dark px-4 py-3">
+    <div class="container-fluid">
+        <!-- Nama Toko -->
+        <a class="navbar-brand fw-bold me-5 text-white brand" href="#">
+            <i class="bi bi-shop-window me-1"></i> TokoMitra
+        </a>
+
+        <!-- Judul Halaman (Profil) -->
+        <div class="navbar-text mx-auto text-white">
+            <h5 class="mb-0"><i class="bi bi-person-fill me-2"></i>Profil</h5>
+        </div>
+
+        <!-- Tombol Kembali Dinamis -->
+        <div class="d-flex">
+            <button onclick="goBack()" class="btn btn-outline-light">
+                <i class="bi bi-arrow-left me-1"></i> <span class="d-none d-sm-inline">Kembali</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+   <!-- Main Container -->
+    <div class="container main-container">
+        <!-- Profile Card -->
+        <div class="glass-card profile-card">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <span class="employee-badge">Owner</span>
+                <img src="img/owner.png" alt="Foto Profil" class="profile-img">
+                <h3>Gilang</h3>
+                <p class="text-black mb-0">Pemilik Toko</p>
+                <p class="text-warning"><i class="bi bi-award-fill me-1"></i> Divisi: Semua Divisi</p>
+            </div>
+
+            <!-- Profile Stats -->
+            <div class="glass-card stats-card">
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <h5 class="text-warning">Rp28.5jt</h5>
+                            <p class="small mb-0">Penjualan</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <h5 class="text-warning">156</h5>
+                            <p class="small mb-0">Produk</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <h5 class="text-warning">8</h5>
+                            <p class="small mb-0">Karyawan</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <h5 class="text-warning">Aktif</h5>
+                            <p class="small mb-0">Status</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Navigation -->
+            <ul class="nav profile-tab" id="profileTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button">Informasi</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="attendance-tab" data-bs-toggle="tab" data-bs-target="#attendance" type="button">Aktivitas</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button">Pengaturan</button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="profileTabContent">
+                <!-- Informasi Tab -->
+                <div class="tab-pane fade show active" id="info" role="tabpanel">
+                    <div class="info-item">
+                        <h6><i class="bi bi-person-badge me-2"></i> Informasi Pribadi</h6>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <p><strong>Nama Lengkap:</strong> Gilang Pratama</p>
+                                <p><strong>Jabatan:</strong> Owner/Pemilik</p>
+                                <p><strong>Divisi:</strong> Semua Divisi</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Email:</strong> gilang.pratama@tokomitra.com</p>
+                                <p><strong>Nomor HP:</strong> +62 812 3456 7890</p>
+                                <p><strong>Bergabung:</strong> 15 Januari 2020</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <h6><i class="bi bi-shop me-2"></i> Informasi Bisnis</h6>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <p><strong>Nama Toko:</strong> TokoMitra Pusat</p>
+                                <p><strong>Lokasi:</strong> Jl. Merdeka No. 123, Jakarta</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Cabang:</strong> 3 Lokasi</p>
+                                <p><strong>Berdiri Sejak:</strong> Januari 2020</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <h6><i class="bi bi-file-earmark-text me-2"></i> Kepemilikan</h6>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <p><strong>Status:</strong> Pemilik Penuh</p>
+                                <p><strong>Mulai:</strong> 15 Januari 2020</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>NPWP:</strong> 99.123.456.7-012.345</p>
+                                <p><strong>SIUP:</strong> SIUP-1234567890</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aktivitas Tab -->
+                <div class="tab-pane fade" id="attendance" role="tabpanel">
+                    <h5 class="mb-4"><i class="bi bi-clock-history me-2"></i> Aktivitas Terakhir</h5>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Jenis</th>
+                                    <th>Aktivitas</th>
+                                    <th>Status</th>
+                                    <th>Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>15 Jun 2024</td>
+                                    <td>Transaksi</td>
+                                    <td>#TRX-2024-156</td>
+                                    <td><span class="attendance-status status-present">Berhasil</span></td>
+                                    <td>Rp425.000 (5 items)</td>
+                                </tr>
+                                <tr>
+                                    <td>15 Jun 2024</td>
+                                    <td>Penggajian</td>
+                                    <td>Pembayaran Gaji</td>
+                                    <td><span class="attendance-status status-present">Berhasil</span></td>
+                                    <td>Risky: Rp5.000.000</td>
+                                </tr>
+                                <tr>
+                                    <td>13 Jun 2024</td>
+                                    <td>Karyawan</td>
+                                    <td>Tambah Karyawan</td>
+                                    <td><span class="attendance-status status-present">Berhasil</span></td>
+                                    <td>Dila (Pramuniaga)</td>
+                                </tr>
+                                <tr>
+                                    <td>12 Jun 2024</td>
+                                    <td>Produk</td>
+                                    <td>Update Harga</td>
+                                    <td><span class="attendance-status status-present">Berhasil</span></td>
+                                    <td>Teh Hijau Premium</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <button class="btn btn-outline-light">Lihat Semua Aktivitas</button>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Tab -->
+                <div class="tab-pane fade" id="settings" role="tabpanel">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Foto Profil</label>
+                            <div class="d-flex align-items-center">
+                                <img src="img/owner.png" alt="Foto Profil" class="rounded-circle me-3" width="60" height="60">
+                                <button type="button" class="btn btn-sm btn-outline-warning">Ubah Foto</button>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control bg-dark text-white" value="Gilang Pratama">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control bg-dark text-white" value="gilang.pratama@tokomitra.com">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nomor HP</label>
+                                <input type="tel" class="form-control bg-dark text-white" value="+6281234567890">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control bg-dark text-white" value="password123" disabled>
+                                    <button class="btn btn-outline-warning" type="button">Ubah</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Alamat Rumah</label>
+                            <textarea class="form-control bg-dark text-white" rows="2">Jl. Merdeka No. 123, Jakarta</textarea>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-outline-light me-2">Batal</button>
+                            <button type="submit" class="btn btn-edit">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 text-white small">
+        © 2025 TokoMitra. All rights reserved. 
+        <a href="#" class="text-decoration-none text-muted ms-2">Kebijakan Privasi</a> | 
+        <a href="#" class="text-decoration-none text-muted">Syarat & Ketentuan</a>
+    </footer>
+
+    <!-- Load Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+   <script>
+    // Fungsi untuk kembali ke halaman sebelumnya
+    function goBack() {
+        // Cek apakah ada referrer (halaman sebelumnya)
+        if (document.referrer && document.referrer.indexOf(window.location.hostname) !== -1) {
+            window.location.href = document.referrer;
+        } else {
+            // Default ke dashboard jika tidak ada referrer atau dari domain berbeda
+            window.location.href = 'dashboard.html';
+        }
+    }
+    
+    // Alternatif menggunakan history API
+    function goBackAlternative() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = 'dashboard.html';
+        }
+    }
+</script>
+</body>
+</html>
